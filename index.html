@@ -263,6 +263,17 @@ select.on{border-color:var(--accent);background:var(--accent-soft);color:var(--a
 .site-modal{position:absolute;inset:0;background:var(--scrim);display:flex;justify-content:flex-end;z-index:5}
 .drawer{width:min(420px,100%);height:100%;overflow:auto;background:var(--surface)}
 
+/* clean mode (class on the page wrapper): only the switch and the device, nothing to read */
+.clean{gap:16px;padding-block:16px 24px}
+.clean .top{flex-direction:column;align-items:center;gap:10px}
+.clean .ttl{align-items:center}
+.clean .ttl h1,.clean .lead,.clean .gate,.clean .tour,.clean #cost,.clean .foot.long{display:none}
+.foot.short{display:none;text-align:center}
+.clean .foot.short{display:block}
+.clean .work{grid-template-columns:minmax(0,1fr)}
+.clean .phone,.clean .browser{height:min(760px,max(560px,calc(100vh - 150px)))}
+.clean .stagebox{max-width:1160px;width:100%;margin-inline:auto}
+
 /* variants and costs under the demo */
 .info{display:flex;flex-direction:column;gap:18px;padding-top:36px;margin-top:12px;border-top:1px solid var(--line)}
 .info-h{display:flex;flex-direction:column;gap:8px;max-width:70ch}
@@ -295,7 +306,7 @@ td:first-child{font-weight:700}
 }
 </style>
 
-<div class="page">
+<div class="page clean" id="page">
 
   <header class="top">
     <div class="ttl">
@@ -426,7 +437,8 @@ td:first-child{font-weight:700}
         </div>
       </div>
 
-      <p class="foot">Демо на вигаданих даних: 18 анкет придумано, одна справжня (Олексій Марченко, ZernoAI). Кнопки зв'язку нічого не відкривають і нікуди не дзвонять, номери телефонів приховано. Фото в каталозі з'являться на другому етапі, тому тут стоять ініціали.</p>
+      <p class="foot short">Демо на вигаданих даних. Кнопки зв'язку нічого не відкривають.</p>
+      <p class="foot long">Демо на вигаданих даних: 18 анкет придумано, одна справжня (Олексій Марченко, ZernoAI). Кнопки зв'язку нічого не відкривають і нікуди не дзвонять, номери телефонів приховано. Фото в каталозі з'являться на другому етапі, тому тут стоять ініціали.</p>
     </div>
   </div>
 
@@ -593,6 +605,9 @@ const S = { view:"mini", member:true, step:{ mini:0, site:0 }, q:"", tag:"", obl
   scr:"chat", open:null, sub:"list", sheet:null, dm:null,      /* phone */
   auth:"out", page:"list", sOpen:null };                        /* site */
 let lastScr = "chat";
+/* clean mode: no scenario rail or texts, and both views open straight on the catalog */
+const CLEAN = document.getElementById("page").classList.contains("clean");
+if (CLEAN){ S.scr = "app"; S.auth = "in"; lastScr = "app"; }
 const hasFilters = () => !!(S.q.trim() || S.tag || S.obl || S.church || S.int);
 function clearFilters(){ Object.assign(S, { q:"", tag:"", obl:"", church:"", int:"" }); }
 function resetAll(){ clearFilters(); Object.assign(S, { member:true, scr:"chat", open:null, sub:"list", sheet:null, dm:null, auth:"out", page:"list", sOpen:null }); }
@@ -825,7 +840,7 @@ document.addEventListener("change", e => { const f = e.target.dataset && e.targe
 ["mini-q", "site-q"].forEach(id => $(id).addEventListener("input", e => { S.q = e.target.value; render(); }));
 /* presenter keys: left and right arrows move through the scenario */
 document.addEventListener("keydown", e => {
-  if (/^(INPUT|SELECT|TEXTAREA)$/.test(e.target.tagName)) return;
+  if (CLEAN || /^(INPUT|SELECT|TEXTAREA)$/.test(e.target.tagName)) return;
   if (e.key === "ArrowRight") $("next").click(); else if (e.key === "ArrowLeft") $("prev").click();
 });
 
