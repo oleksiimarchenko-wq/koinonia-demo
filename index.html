@@ -497,7 +497,7 @@ select.on{border-color:var(--accent);background:var(--accent-soft);color:var(--a
           <div class="tgc-scrim" id="tg-confirm" hidden>
             <div class="tgc" role="dialog" aria-modal="true" aria-label="Підтвердження входу">
               <b>Telegram (демо)</b>
-              <p>«Koinonia · каталог» просить підтвердити вхід. Сайт отримає ваше ім'я та фото профілю. Номер телефону не передається.</p>
+              <p>«Koinonia · каталог» просить підтвердити вхід. Каталогу потрібні лише ваше ім'я та нік, щоб перевірити членство в групі. Номер телефону не передається.</p>
               <small>У демо нічого нікуди не надсилається.</small>
               <div class="row"><button class="btn" data-cancel>Скасувати</button><button class="btn tg" data-confirm>Підтвердити</button></div>
             </div>
@@ -510,7 +510,7 @@ select.on{border-color:var(--accent);background:var(--accent-soft);color:var(--a
   </main>
   </div>
 
-  <p class="foot short">Демо: анкети вигадані (крім картки автора), замість фото поки ініціали. Кнопки нікому не дзвонять і не пишуть.</p>
+  <p class="foot short">Демо: анкети вигадані (крім картки автора). Кнопки нікому не дзвонять і не пишуть.</p>
 
 </div>
 
@@ -702,7 +702,7 @@ const TOUR = {
   ],
   site:[
     { t:"Вхід через Telegram", c:"Пароля немає. Натисніть «Увійти через Telegram».", run(){ S.auth = "out"; } },
-    { t:"Підтвердження", c:"Telegram питає дозвіл. Сайт отримує ім'я і фото профілю, але не номер телефону.", run(){ S.auth = "confirm"; } },
+    { t:"Підтвердження", c:"Telegram питає дозвіл. Сайт отримує ім'я та нік, але не номер телефону.", run(){ S.auth = "confirm"; } },
     { t:"Каталог на великому екрані", c:"Той самий каталог, що в Telegram: більше карток одразу, фільтри завжди під рукою.", run(){ S.auth = "in"; } },
     { t:"Пошук і фільтри", c:"Пошук простою мовою працює так само, як у Telegram.", run(){ S.auth = "in"; S.q = Q1; } },
     { t:"Картка учасника", c:"Відкривається збоку, список лишається на місці.", run(){ S.auth = "in"; S.sOpen = 1; } },
