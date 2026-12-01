@@ -3,16 +3,32 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Каталог учасників Koinonia · демо</title>
+<meta name="description" content="Клікабельне демо каталогу учасників спільноти Koinonia: пошук, фільтри, картки і карта областей. У Telegram і на сайті. Дані вигадані.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#F2F5F3" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0E1614" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Каталог учасників Koinonia · демо">
+<meta property="og:description" content="Клікабельне демо каталогу учасників спільноти Koinonia: пошук, фільтри, картки і карта областей. У Telegram і на сайті. Дані вигадані.">
+<meta property="og:url" content="https://oleksiimarchenko-wq.github.io/koinonia-demo/full.html">
+<meta property="og:image" content="https://oleksiimarchenko-wq.github.io/koinonia-demo/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231D6B58'/%3E%3Cpath d='M22 16v32M42 16 24 33l19 15' fill='none' stroke='%23fff' stroke-width='7' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Unbounded:wght@400;500&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Unbounded:wght@400;500&display=swap"></noscript>
 <style>body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
-<title>Демо каталогу Koinonia</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Unbounded:wght@400;500&display=swap">
 <style>
-/* Layout: a presenter rail on the left (numbered scenario), one live device on the right. The device is the page. */
+/* Layout: a short headline that says what this is, one switch, one live device. The device fills the rest of the screen. */
 :root{
-  --bg:#F2F5F3; --surface:#FFFFFF; --surface-2:#E8EEEA; --ink:#13221E; --muted:#56665F; --line:#D7DFDA;
+  --bg:#F2F5F3; --surface:#FFFFFF; --surface-2:#E8EEEA; --ink:#13221E; --muted:#56665F; --line:#D7DFDA; --line-strong:#B9C6BF;
   --accent:#1D6B58; --on-accent:#FFFFFF; --accent-soft:#DCEBE5; --accent-ink:#15503F;
   --wheat-soft:#F6E9CC; --wheat-ink:#7A4E05;
-  --tg:#2481CC; --on-tg:#FFFFFF; --chat:#D9E5DD; --bubble:#FFFFFF;
+  --tg:#1E73B8; --on-tg:#FFFFFF; --chat:#D9E5DD; --bubble:#FFFFFF; --bezel:#13221E;
   --seq-1:#CFE5DC; --seq-2:#8FC4B1; --seq-3:#1D6B58;
   --scrim:rgb(19 34 30 / .42);
   --display:'Unbounded','Manrope',system-ui,sans-serif;
@@ -20,20 +36,20 @@
 }
 @media (prefers-color-scheme: dark){
   :root:not([data-theme="light"]){
-    --bg:#0E1614; --surface:#17211E; --surface-2:#1F2B27; --ink:#E7EEEA; --muted:#9BABA4; --line:#2C3934;
+    --bg:#0E1614; --surface:#17211E; --surface-2:#1F2B27; --ink:#E7EEEA; --muted:#9BABA4; --line:#2C3934; --line-strong:#3F4F48;
     --accent:#59BFA3; --on-accent:#0B1512; --accent-soft:#1E3A32; --accent-ink:#8FD9C2;
     --wheat-soft:#3A2F14; --wheat-ink:#F0C56E;
-    --tg:#5AB3EE; --on-tg:#06202F; --chat:#0A110F; --bubble:#1D2925;
+    --tg:#5AB3EE; --on-tg:#06202F; --chat:#0A110F; --bubble:#1D2925; --bezel:#34443E;
     --seq-1:#1F3F36; --seq-2:#2F7663; --seq-3:#59BFA3;
     --scrim:rgb(0 0 0 / .58);
     color-scheme:dark;
   }
 }
 :root[data-theme="dark"]{
-  --bg:#0E1614; --surface:#17211E; --surface-2:#1F2B27; --ink:#E7EEEA; --muted:#9BABA4; --line:#2C3934;
+  --bg:#0E1614; --surface:#17211E; --surface-2:#1F2B27; --ink:#E7EEEA; --muted:#9BABA4; --line:#2C3934; --line-strong:#3F4F48;
   --accent:#59BFA3; --on-accent:#0B1512; --accent-soft:#1E3A32; --accent-ink:#8FD9C2;
   --wheat-soft:#3A2F14; --wheat-ink:#F0C56E;
-  --tg:#5AB3EE; --on-tg:#06202F; --chat:#0A110F; --bubble:#1D2925;
+  --tg:#5AB3EE; --on-tg:#06202F; --chat:#0A110F; --bubble:#1D2925; --bezel:#34443E;
   --seq-1:#1F3F36; --seq-2:#2F7663; --seq-3:#59BFA3;
   --scrim:rgb(0 0 0 / .58);
   color-scheme:dark;
@@ -42,7 +58,7 @@
 *{box-sizing:border-box}
 body{background:var(--bg);color:var(--ink);font:16px/1.55 var(--body)}
 button,input,select{font:inherit;color:inherit}
-button{cursor:pointer}
+button{cursor:pointer;touch-action:manipulation}
 button:disabled{cursor:default;opacity:.45}
 :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 h1,h2,h3,h4,p,dl,dd,ol,ul{margin:0}
@@ -54,30 +70,31 @@ ol,ul{padding:0;list-style:none}
   display:flex;flex-direction:column;gap:24px}
 .lbl{font-size:11.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
 
-/* header */
+/* header: what this is, then the switch */
 .top{display:flex;flex-wrap:wrap;gap:14px 32px;align-items:center;justify-content:space-between}
-.ttl{display:flex;flex-direction:column;gap:6px;min-width:0;max-width:52ch}
-.brand{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px}
-.brand b{font:500 15px var(--display)}
-.brand span{font-size:13.5px;color:var(--muted)}
-h1{font:500 clamp(20px,2.6vw,26px)/1.2 var(--display);letter-spacing:-.01em;text-wrap:balance}
-.lead{color:var(--muted);font-size:15px}
-.ctl{display:flex;flex-wrap:wrap;gap:12px 22px;align-items:center}
+.ttl{display:flex;flex-direction:column;gap:6px;min-width:0;max-width:56ch}
+.fold{display:contents}
+.pill{display:inline-block;vertical-align:middle;margin:-3px 0 0 6px;font:700 12px/1.5 var(--body);letter-spacing:0;padding:2px 10px;border-radius:999px;background:var(--wheat-soft);color:var(--wheat-ink)}
+h1{font:500 clamp(19px,2.6vw,26px)/1.2 var(--display);letter-spacing:-.01em;text-wrap:balance}
+.lead{color:var(--muted);font-size:15px;max-width:54ch}
+.ctl{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center}
 .seg{display:inline-flex;background:var(--surface-2);border-radius:999px;padding:4px;gap:2px}
-.seg button{border:0;background:transparent;color:var(--muted);padding:8px 18px;border-radius:999px;font-weight:600;font-size:14.5px}
-.seg button[aria-selected="true"],.seg button[aria-pressed="true"]{background:var(--surface);color:var(--ink);box-shadow:0 1px 2px rgb(0 0 0 / .14)}
+.seg button{border:0;background:transparent;color:var(--muted);white-space:nowrap;padding:11px 22px;min-width:128px;border-radius:999px;font-weight:600;font-size:15px}
+.seg button[aria-selected="true"]{background:var(--accent);color:var(--on-accent)}
 .gate{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
-.gate .seg button{padding:6px 14px;font-size:13.5px}
+.gate .seg button{padding:6px 14px;min-width:0;font-size:13.5px}
+.gate .seg button[aria-pressed="true"]{background:var(--surface);color:var(--ink);box-shadow:0 1px 2px rgb(0 0 0 / .14)}
+.cap{flex-basis:100%;font-size:13.5px;color:var(--muted)}
+.page:not(.clean) .cap{display:none}
 
-/* presenter rail + stage */
+/* presenter rail + stage (full mode) */
 .work{display:grid;grid-template-columns:316px minmax(0,1fr);gap:44px;align-items:start}
 .tour{position:sticky;top:16px;display:flex;flex-direction:column;gap:14px;min-width:0}
 .tour-h{display:flex;justify-content:space-between;align-items:baseline}
 .tour-h .cnt{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
-.tour ol{display:flex;flex-direction:column;gap:2px;counter-reset:s}
-.tour li{counter-increment:s}
+.tour ol{display:flex;flex-direction:column;gap:2px}
 .step{display:grid;grid-template-columns:26px minmax(0,1fr);gap:2px 10px;width:100%;text-align:left;border:0;background:none;padding:9px 10px;border-radius:12px;align-items:start}
-.step::before{content:counter(s);width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:12.5px;font-weight:700;background:var(--surface-2);color:var(--muted)}
+.step::before{content:attr(data-n);width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:12.5px;font-weight:700;background:var(--surface-2);color:var(--muted)}
 .step b{font-size:14.5px;font-weight:600;padding-top:1px}
 .step span{grid-column:2;font-size:13.5px;color:var(--muted);display:none}
 .step:hover{background:var(--surface-2)}
@@ -86,22 +103,25 @@ h1{font:500 clamp(20px,2.6vw,26px)/1.2 var(--display);letter-spacing:-.01em;text
 .step.cur b{font-weight:700}
 .step.cur span{display:block}
 .tour-nav{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.tour-nav button{border:1px solid var(--line);background:var(--surface);border-radius:11px;padding:10px;font-weight:600;font-size:14px}
+.tour-nav button{border:1px solid var(--line-strong);background:var(--surface);border-radius:11px;padding:10px;font-weight:600;font-size:14px}
 .tour-nav .pri{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
 .try{display:flex;flex-wrap:wrap;gap:6px;padding-top:14px;border-top:1px solid var(--line)}
 .try .lbl{flex-basis:100%;margin-bottom:2px}
-.try button{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:5px 11px;font-size:13px;text-align:left}
+.try button{border:1px solid var(--line-strong);background:var(--surface);border-radius:999px;padding:5px 11px;font-size:13px;text-align:left}
 .try button:hover{border-color:var(--accent)}
 .stagebox{display:flex;flex-direction:column;align-items:center;gap:16px;min-width:0}
 .work[data-view="site"] .stagebox{align-items:stretch}
-.foot{font-size:13.5px;color:var(--muted);max-width:70ch}
+.foot{font-size:13.5px;color:var(--muted);max-width:70ch;align-self:center;text-align:center}
+.foot.short{display:none}
 
 /* phone */
-.phone{width:380px;max-width:100%;height:min(720px,max(560px,calc(100vh - 190px)));border:1px solid var(--line);border-radius:38px;background:var(--surface);overflow:hidden;position:relative;font-size:14px;line-height:1.4;box-shadow:0 30px 60px -34px rgb(0 0 0 / .5)}
-.status{height:32px;display:flex;align-items:center;justify-content:space-between;padding:6px 28px 0;font-weight:700;font-size:13px}
+.phone{width:396px;max-width:100%;height:min(736px,max(560px,calc(100vh - 190px)));height:min(736px,max(560px,calc(100dvh - 190px)));
+  border:8px solid var(--bezel);border-radius:46px;background:var(--surface);overflow:hidden;position:relative;font-size:14px;line-height:1.4;box-shadow:0 30px 60px -34px rgb(0 0 0 / .5)}
+.phone::after{content:"";position:absolute;left:50%;bottom:6px;width:112px;height:4px;margin-left:-56px;border-radius:2px;background:var(--ink);opacity:.25;z-index:10}
+.status{height:32px;display:flex;align-items:center;justify-content:space-between;padding:6px 26px 0;font-weight:700;font-size:13px}
 .status i{width:22px;height:11px;border:1.5px solid currentColor;border-radius:3px;position:relative;opacity:.75}
 .status i::after{content:"";position:absolute;inset:1.5px 5px 1.5px 1.5px;background:currentColor;border-radius:1px}
-.scr{position:absolute;inset:32px 0 0 0;display:flex;flex-direction:column;background:var(--surface)}
+.scr{position:absolute;inset:32px 0 16px 0;display:flex;flex-direction:column;background:var(--surface)}
 #s-app{z-index:2}
 #s-dm{z-index:3}
 @keyframes up{from{transform:translateY(36px);opacity:.3}to{transform:none;opacity:1}}
@@ -109,65 +129,68 @@ h1{font:500 clamp(20px,2.6vw,26px)/1.2 var(--display);letter-spacing:-.01em;text
 
 /* Telegram chat screens */
 .tg-head{display:flex;align-items:center;gap:10px;padding:8px 14px;border-bottom:1px solid var(--line);flex:none}
-.tg-head .bk{border:0;background:none;color:var(--tg);font-size:14.5px;font-weight:600;padding:6px 2px;white-space:nowrap}
+.tg-head .bk{border:0;background:none;color:var(--tg);font-size:14.5px;font-weight:600;padding:10px 8px;margin:-4px -6px;white-space:nowrap}
 .tg-head div{flex:1;min-width:0;line-height:1.25}
 .tg-head b{display:block;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .tg-head small{color:var(--muted);font-size:12px}
-.tg-head .dots{color:var(--tg)}
 .pin{display:flex;gap:10px;padding:7px 14px;border-bottom:1px solid var(--line);font-size:12.5px;flex:none}
 .pin i{width:2px;border-radius:2px;background:var(--tg);flex:none}
 .pin b{display:block;color:var(--tg);font-size:12px}
 .pin span{color:var(--muted)}
-.msgs{flex:1;min-height:0;overflow:auto;background:var(--chat);padding:12px;display:flex;flex-direction:column;gap:8px;align-items:flex-start;justify-content:flex-end}
-.day{align-self:center;font-size:11.5px;font-weight:600;color:var(--muted);background:var(--surface);padding:2px 10px;border-radius:999px}
+.msgs{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;background:var(--chat);padding:12px;display:flex;flex-direction:column;gap:8px;align-items:flex-start}
+.msgs > :first-child{margin-top:auto}
+.day{align-self:center;text-align:center;font-size:12px;font-weight:600;color:var(--muted);background:var(--surface);padding:3px 12px;border-radius:999px}
 .bub{max-width:88%;background:var(--bubble);border-radius:16px;border-bottom-left-radius:5px;padding:8px 12px;font-size:14px}
 .who{display:block;font-size:13px;color:var(--tg);margin-bottom:2px}
-.who.w2{color:var(--wheat-ink)}
-.ikb-btn{width:88%;border:0;border-radius:10px;padding:11px;background:var(--bubble);color:var(--tg);font-weight:700;font-size:14.5px;margin-top:-4px;box-shadow:0 0 0 2px var(--tg)}
-.sys{align-self:center;text-align:center;max-width:82%;font-size:13px;color:var(--muted);background:var(--surface);padding:9px 14px;border-radius:14px;margin-bottom:auto;margin-top:auto}
-.inbar{flex:none;padding:10px 14px 16px;border-top:1px solid var(--line)}
-.inbar span{display:block;border:1px solid var(--line);border-radius:999px;padding:8px 14px;color:var(--muted);background:var(--surface-2)}
+.ikb-btn{width:88%;border:0;border-radius:10px;padding:12px;background:var(--bubble);color:var(--tg);font-weight:700;font-size:14.5px;margin-top:-4px;box-shadow:0 0 0 2px var(--tg)}
+.sys{align-self:center;text-align:center;max-width:86%;font-size:13px;color:var(--muted);background:var(--surface);padding:10px 14px;border-radius:14px;margin-bottom:8px}
+.sys b{display:block;color:var(--ink)}
+.inbar{flex:none;padding:10px 14px 12px;border-top:1px solid var(--line)}
+.inbar span{display:block;border:1px solid var(--line);border-radius:999px;padding:8px 14px;color:var(--muted);background:var(--surface-2);opacity:.7}
 
 /* Mini App */
 .tg-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 16px 10px;border-bottom:1px solid var(--line);flex:none}
 .tg-bar b{font-size:15px}
-.tg-bar button,.tg-bar span{border:0;background:none;color:var(--tg);font-size:14px;padding:0}
-.app{flex:1;min-height:0;overflow:auto;position:relative}
+.tg-bar button,.tg-bar span{border:0;background:none;color:var(--tg);font-size:14px}
+.tg-bar button{padding:12px 8px;margin:-12px -8px}
+.app{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;position:relative}
 .search{padding:12px 16px 8px}
-.search input,.site-nav input{width:100%;border:1px solid var(--line);background:var(--surface-2);border-radius:12px;padding:10px 12px;font-size:14px}
+.search input,.site-nav input{width:100%;border:1px solid var(--line-strong);background:var(--surface-2);border-radius:12px;padding:10px 12px;font-size:14px}
 .search input::placeholder,.site-nav input::placeholder{color:var(--muted)}
 .parsed{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:12.5px;color:var(--muted)}
 .app .parsed{padding:0 16px 10px}
-.parsed i,.tags i{font-style:normal;font-size:11.5px;font-weight:600;padding:2px 8px;border-radius:999px;background:var(--accent-soft);color:var(--accent-ink);white-space:nowrap}
-.tags i.f{background:none;box-shadow:inset 0 0 0 1px var(--line);color:var(--muted);font-weight:500}
-.chips{display:flex;gap:8px;overflow-x:auto;padding:0 16px 10px;scrollbar-width:none}
-.chip{flex:none;border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:6px 12px;font-size:13px;display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.parsed i,.tags i{font-style:normal;font-size:12px;font-weight:600;padding:3px 9px;border-radius:999px;background:var(--accent-soft);color:var(--accent-ink);white-space:nowrap}
+.tags i.f{background:none;box-shadow:inset 0 0 0 1px var(--line-strong);color:var(--muted);font-weight:500}
+.chips{display:flex;flex-wrap:wrap;gap:6px;padding:0 16px 10px}
+.chip{border:1px solid var(--line-strong);background:var(--surface);border-radius:999px;padding:8px 11px;font-size:13px;display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
 .chip::after{content:"";border:4px solid transparent;border-top-color:currentColor;margin-top:4px;opacity:.6}
 .chip.on{border-color:var(--accent);background:var(--accent-soft);color:var(--accent-ink);font-weight:600}
 .subtabs{display:flex;gap:18px;padding:0 16px;border-bottom:1px solid var(--line)}
-.subtabs button{border:0;background:none;padding:8px 0 9px;font-weight:600;font-size:13.5px;color:var(--muted);border-bottom:2px solid transparent;margin-bottom:-1px}
-.subtabs button[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--accent)}
-.subtabs .reset{margin-left:auto;color:var(--tg)}
+.subtabs button{border:0;background:none;padding:11px 0 12px;font-weight:600;font-size:13.5px;color:var(--muted);border-bottom:2px solid transparent;margin-bottom:-1px}
+.subtabs button[aria-pressed="true"]{color:var(--ink);border-bottom-color:var(--accent)}
+.subtabs .reset{margin-left:auto;color:var(--accent)}
 
 /* member card: a row in the phone, a bordered card in the site grid */
 .mcard{display:flex;gap:12px;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);padding:12px 16px;align-items:flex-start}
 .mcard:hover{background:var(--surface-2)}
+.mcard:focus-visible{outline-offset:-3px}
 .ava{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:700;font-size:15px;letter-spacing:.02em}
 .ava.lg{width:68px;height:68px;font-size:22px}
 .ava.sm{width:36px;height:36px;font-size:13px}
 .ava.k{background:var(--accent);color:var(--on-accent)}
 .mc{display:flex;flex-direction:column;gap:3px;min-width:0}
 .mc-name{font-weight:700;font-size:14.5px}
-.new{font-style:normal;font-size:11px;font-weight:700;margin-left:6px;padding:1px 7px;border-radius:999px;background:var(--wheat-soft);color:var(--wheat-ink);vertical-align:1px;white-space:nowrap}
+.new{font-style:normal;font-size:11.5px;font-weight:700;margin-left:6px;padding:1px 7px;border-radius:999px;background:var(--wheat-soft);color:var(--wheat-ink);vertical-align:1px;white-space:nowrap}
 .mc-sub{color:var(--muted);font-size:13px}
 .tags{display:flex;flex-wrap:wrap;gap:4px}
 .mc .tags{margin-top:2px}
-.mc-loc{color:var(--muted);font-size:12.5px}
-.empty{padding:28px 16px;color:var(--muted);text-align:center}
+.mc-loc{color:var(--muted);font-size:13px}
+.empty{padding:28px 16px;color:var(--muted);text-align:center;display:flex;flex-direction:column;align-items:center;gap:12px}
+.empty .btn{flex:none;color:var(--ink)}
 
 /* member detail */
 .detail{padding:6px 16px 24px;display:flex;flex-direction:column;gap:14px}
-.back{align-self:flex-start;border:0;background:none;color:var(--tg);padding:8px 0;font-weight:600;font-size:14px}
+.back{align-self:flex-start;border:0;background:none;color:var(--tg);padding:10px 8px 10px 0;font-weight:600;font-size:14px}
 .d-head{display:flex;gap:14px;align-items:center}
 .d-head h3{font-size:18px;line-height:1.25}
 .d-head p{color:var(--muted);font-size:13.5px}
@@ -176,10 +199,13 @@ h1{font:500 clamp(20px,2.6vw,26px)/1.2 var(--display);letter-spacing:-.01em;text
 .facts div{display:grid;grid-template-columns:92px minmax(0,1fr);gap:10px}
 .facts dt{color:var(--muted);font-size:13px}
 .facts dd{font-size:14px}
+.facts small{color:var(--muted);font-size:12.5px}
 .acts{display:flex;flex-wrap:wrap;gap:8px}
-.btn{flex:1 1 40%;border:1px solid var(--line);background:var(--surface);border-radius:11px;padding:10px 8px;font-weight:600;font-size:13.5px}
-.btn.main{flex-basis:100%;padding:12px;font-size:14.5px}
+.btn{flex:1 1 40%;border:1px solid var(--line-strong);background:var(--surface);border-radius:11px;padding:11px 8px;font-weight:600;font-size:13.5px}
+.btn:hover,.chip:hover{border-color:var(--accent)}
+.btn.main{flex-basis:100%;padding:13px;font-size:14.5px}
 .btn.tg{background:var(--tg);border-color:var(--tg);color:var(--on-tg)}
+.btn.go{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
 .detail h4{font-size:13px;color:var(--muted);font-weight:700;margin-top:6px}
 .sim{margin-inline:-16px}
 .sim .mcard:last-child{border-bottom:0}
@@ -188,48 +214,49 @@ h1{font:500 clamp(20px,2.6vw,26px)/1.2 var(--display);letter-spacing:-.01em;text
 .mapbox{padding:16px}
 .mapbox p{font-size:13px;color:var(--muted);margin-bottom:12px}
 .tiles{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:4px}
-.tile{aspect-ratio:1;border:1px dashed var(--line);border-radius:7px;background:none;padding:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;font-size:9.5px;line-height:1;color:var(--muted)}
-.tile b{font-size:12px;font-variant-numeric:tabular-nums}
+.tile{aspect-ratio:1;border:1px dashed var(--line-strong);border-radius:7px;background:none;padding:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;font-size:10.5px;font-weight:600;line-height:1;color:var(--muted)}
+.tile b{font-size:13px;font-variant-numeric:tabular-nums}
 .tile:disabled{opacity:1}
 .tile.s1{background:var(--seq-1);border:0;color:var(--ink)}
 .tile.s2{background:var(--seq-2);border:0;color:var(--ink)}
 .tile.s3{background:var(--seq-3);border:0;color:var(--on-accent)}
+.tile:not(:disabled):hover{outline:2px solid var(--accent);outline-offset:1px}
 .tile.sel{outline:2px solid var(--ink);outline-offset:1px}
 .legend{display:flex;gap:12px;align-items:center;margin-top:12px;font-size:12px;color:var(--muted)}
 .legend span{display:inline-flex;align-items:center;gap:5px}
-.legend i{width:12px;height:12px;border-radius:3px;border:1px dashed var(--line)}
+.legend i{width:12px;height:12px;border-radius:3px;border:1px dashed var(--line-strong)}
 .legend .s1{background:var(--seq-1);border:0}.legend .s2{background:var(--seq-2);border:0}.legend .s3{background:var(--seq-3);border:0}
-.abroad{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:16px}
-.abroad .lbl{flex-basis:100%}
-.abroad button{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:5px 11px;font-size:13px}
 .obl-list{margin-top:14px;border-top:1px solid var(--line)}
-.obl-list button{display:flex;justify-content:space-between;width:100%;border:0;border-bottom:1px solid var(--line);background:none;padding:9px 0;font-size:14px;text-align:left}
-.obl-list b,.abroad b{font-variant-numeric:tabular-nums}
+.obl-list button{display:flex;justify-content:space-between;width:100%;border:0;border-bottom:1px solid var(--line);background:none;padding:10px 0;font-size:14px;text-align:left}
+.obl-list button:hover,.opt:hover{background:var(--surface-2)}
+.obl-list b{font-variant-numeric:tabular-nums}
 
 /* bottom sheet, lock, toast */
-.scrim{position:absolute;inset:0;background:var(--scrim);z-index:6;border:0;padding:0}
-.sheet{position:absolute;left:0;right:0;bottom:0;max-height:74%;overflow:auto;background:var(--surface);border-radius:18px 18px 0 0;z-index:7;padding:8px 0 16px}
-.grab{width:36px;height:4px;border-radius:2px;background:var(--line);margin:0 auto 8px}
+.scrim{position:absolute;inset:-32px 0 -16px 0;background:var(--scrim);z-index:6;border:0;padding:0}
+.sheet{position:absolute;left:0;right:0;bottom:0;max-height:74%;overflow:auto;overscroll-behavior:contain;background:var(--surface);border-radius:18px 18px 0 0;z-index:7;padding:8px 0 16px}
+.grab{width:36px;height:4px;border-radius:2px;background:var(--line-strong);margin:0 auto 8px}
 .sheet h4{font-size:15px;padding:4px 18px 8px}
-.opt{display:flex;justify-content:space-between;gap:12px;width:100%;border:0;border-top:1px solid var(--line);background:none;padding:11px 18px;font-size:14.5px;text-align:left}
+.opt{display:flex;justify-content:space-between;gap:12px;width:100%;border:0;border-top:1px solid var(--line);background:none;padding:12px 18px;font-size:14.5px;text-align:left}
 .opt b{color:var(--muted);font-weight:500;font-variant-numeric:tabular-nums}
 .opt.sel{color:var(--accent-ink);font-weight:700;background:var(--accent-soft)}
 .callbox{display:flex;flex-direction:column;gap:10px;padding:8px 18px 4px;text-align:center}
 .callbox b{font-size:16px}
 .callbox span{color:var(--muted)}
 .lock{position:absolute;inset:0;background:var(--surface);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center;padding:32px;z-index:4}
+#app-lock{top:46px}
 .lock svg{color:var(--muted)}
 .lock h3{font-size:17px;line-height:1.3;max-width:22ch}
 .lock p{color:var(--muted);font-size:14px;max-width:34ch}
 .lock .btn{flex:none;min-width:220px}
-.toast{position:absolute;left:14px;right:14px;bottom:14px;background:var(--ink);color:var(--bg);padding:10px 14px;border-radius:12px;font-size:13.5px;z-index:9}
+.toast{position:absolute;left:50%;bottom:30px;transform:translateX(-50%);width:max-content;max-width:calc(100% - 28px);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;font-size:13.5px;z-index:9;text-align:center;box-shadow:0 8px 24px rgb(0 0 0 / .25);pointer-events:none}
 
 /* site */
-.browser{border:1px solid var(--line);border-radius:16px;background:var(--surface);overflow:hidden;height:min(720px,max(560px,calc(100vh - 190px)));display:flex;flex-direction:column;font-size:14px;line-height:1.4;box-shadow:0 30px 60px -34px rgb(0 0 0 / .5)}
+.browser{container-type:inline-size;container-name:site;border:1px solid var(--line-strong);border-radius:16px;background:var(--surface);overflow:hidden;
+  height:min(720px,max(560px,calc(100vh - 190px)));height:min(720px,max(560px,calc(100dvh - 190px)));display:flex;flex-direction:column;font-size:14px;line-height:1.4;box-shadow:0 30px 60px -34px rgb(0 0 0 / .5)}
 .br-bar{display:flex;align-items:center;gap:6px;padding:10px 14px;border-bottom:1px solid var(--line);background:var(--surface-2);flex:none}
-.br-bar i{width:10px;height:10px;border-radius:50%;background:var(--line);flex:none}
+.br-bar i{width:10px;height:10px;border-radius:50%;background:var(--line-strong);flex:none}
 .br-bar span{margin-left:10px;flex:1;min-width:0;background:var(--surface);border-radius:8px;padding:4px 12px;font-size:12.5px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.site{flex:1;min-height:0;display:flex;flex-direction:column;position:relative}
+.site{flex:1;min-height:0;display:flex;flex-direction:column;position:relative;overflow:hidden}
 .site-login{flex:1;display:grid;place-items:center;padding:24px;background:var(--surface-2)}
 .login-card{width:min(380px,100%);background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:32px 28px;display:flex;flex-direction:column;gap:12px;text-align:center}
 .login-card .logo,.site-nav .logo{font:500 15px var(--display)}
@@ -239,54 +266,75 @@ h1{font:500 clamp(20px,2.6vw,26px)/1.2 var(--display);letter-spacing:-.01em;text
 .tgc{width:min(360px,100%);background:var(--surface);border-radius:16px;padding:22px;display:flex;flex-direction:column;gap:12px}
 .tgc b{color:var(--tg);font-size:15px}
 .tgc p{font-size:14.5px}
+.tgc small{color:var(--muted);font-size:13px}
 .tgc .row{display:flex;gap:8px}
 .site-app{flex:1;min-height:0;display:flex;flex-direction:column}
 .site-nav{display:flex;gap:10px 16px;align-items:center;padding:12px 20px;border-bottom:1px solid var(--line);flex:none;flex-wrap:wrap}
 .nav-tabs{display:flex;gap:4px}
-.nav-tabs button{border:0;background:none;padding:6px 12px;border-radius:999px;font-weight:600;font-size:14px;color:var(--muted)}
-.nav-tabs button[aria-selected="true"]{background:var(--surface-2);color:var(--ink)}
+.nav-tabs button{border:0;background:none;padding:9px 14px;border-radius:999px;font-weight:600;font-size:14px;color:var(--muted)}
+.nav-tabs button[aria-pressed="true"]{background:var(--surface-2);color:var(--ink)}
 .site-nav input{flex:1 1 200px;width:auto;min-width:0}
 .site-nav .me{font-size:13px;font-weight:600;color:var(--accent-ink);background:var(--accent-soft);padding:5px 11px;border-radius:999px;white-space:nowrap}
-.site-nav .out{border:0;background:none;color:var(--tg);font-weight:600;font-size:13.5px;padding:4px}
+.site-nav .out{border:0;background:none;color:var(--accent);font-weight:600;font-size:13.5px;padding:10px 8px;margin:-6px -8px -6px 0}
 .site-body{flex:1;min-height:0;display:grid;grid-template-columns:216px minmax(0,1fr)}
 .site-side{padding:20px;border-right:1px solid var(--line);display:flex;flex-direction:column;gap:14px;overflow:auto}
 .site-side label{display:flex;flex-direction:column;gap:5px;font-size:12px;font-weight:700;color:var(--muted)}
-select{border:1px solid var(--line);border-radius:10px;background:var(--surface);padding:8px;font-size:13px;width:100%}
+select{border:1px solid var(--line-strong);border-radius:10px;background:var(--surface);padding:8px;font-size:13px;width:100%}
 select.on{border-color:var(--accent);background:var(--accent-soft);color:var(--accent-ink)}
-.site-side .reset{border:0;background:none;color:var(--tg);font-weight:600;font-size:13.5px;text-align:left;padding:4px 0}
-.site-main{padding:18px 20px 24px;overflow:auto;min-width:0;display:flex;flex-direction:column;gap:12px}
+.site-side .reset{border:0;background:none;color:var(--accent);font-weight:600;font-size:13.5px;text-align:left;padding:8px 0}
+.site-main{padding:18px 20px 24px;overflow:auto;overscroll-behavior:contain;min-width:0;display:flex;flex-direction:column;gap:12px}
 .count{font-size:13px;color:var(--muted)}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:12px}
 .grid .mcard{border:1px solid var(--line);border-radius:12px;padding:14px;height:100%}
+.grid .mcard:focus-visible{outline-offset:2px}
+.grid .mc{flex:1}
+.grid .mc-loc{margin-top:auto;padding-top:3px}
 .site-mapwrap{flex:1;min-height:0;overflow:auto;padding:8px 8px 24px}
-.site-mapwrap .mapbox{max-width:540px}
+.site-mapwrap .mapbox{display:grid;grid-template-columns:minmax(0,520px) minmax(240px,1fr);gap:0 40px;align-items:start}
+.site-mapwrap .mapbox > *{grid-column:1}
+.site-mapwrap .obl-list{grid-column:2;grid-row:1 / span 4;margin-top:0}
 .site-modal{position:absolute;inset:0;background:var(--scrim);display:flex;justify-content:flex-end;z-index:5}
-.drawer{width:min(420px,100%);height:100%;overflow:auto;background:var(--surface)}
+.drawer{width:min(420px,100%);height:100%;overflow:auto;overscroll-behavior:contain;background:var(--surface)}
+.drawer .back{color:var(--accent)}
+@container site (max-width:700px){
+  .site-app{overflow:auto;overscroll-behavior:contain}
+  .site-body{display:block;flex:none}
+  .site-side{display:grid;grid-template-columns:1fr 1fr;gap:10px 12px;border-right:0;border-bottom:1px solid var(--line);overflow:visible;padding:14px 16px}
+  .site-side .reset{grid-column:1 / -1}
+  .site-main{overflow:visible;padding:14px 16px 20px}
+  .site-nav{padding:10px 16px}
+  .site-nav .me{display:none}
+  .site-nav .out{margin-left:auto;order:2}
+  .site-nav input{order:3;flex-basis:100%}
+  .site-mapwrap{flex:none;overflow:visible}
+  .site-mapwrap .mapbox{display:block}
+}
 
-/* clean mode (class on the page wrapper): only the switch and the device, nothing to read */
-.clean{gap:16px;padding-block:16px 24px}
-.clean .top{flex-direction:column;align-items:center;gap:10px}
-.clean .ttl{align-items:center}
-.clean .ttl h1,.clean .lead,.clean .gate,.clean .tour,.clean #cost,.clean .foot.long{display:none}
-.foot.short{display:none;text-align:center}
-.clean .foot.short{display:block}
-.clean .work{grid-template-columns:minmax(0,1fr)}
-.clean .phone,.clean .browser{height:min(760px,max(560px,calc(100vh - 150px)))}
-.clean .stagebox{max-width:1160px;width:100%;margin-inline:auto}
+/* clean mode (class on the page wrapper): the headline, the switch and the device, which fills the rest of the screen */
+.clean{min-height:100vh;min-height:100dvh;gap:12px;padding-block:14px 12px}
+.clean .fold{display:flex;flex-direction:column;gap:14px;min-height:calc(100vh - 62px);min-height:calc(100dvh - 62px)}
+.clean .top{align-items:flex-end;flex-wrap:nowrap}
+.clean .ctl{flex-direction:column;flex-wrap:nowrap;align-items:flex-end;gap:6px;flex:none}
+.clean .gate,.clean .tour,.clean #cost,.clean .foot.long{display:none}
+.clean .foot.short{display:block;max-width:none}
+.clean .cap{flex-basis:auto;text-align:right}
+.clean .work{display:flex;align-items:stretch;flex:1 1 auto;min-height:0}
+.clean .stagebox{flex:1 1 auto;min-height:0}
+.clean .phone,.clean .browser{flex:1 1 0;height:auto;min-height:440px;max-height:800px}
 
-/* variants and costs under the demo */
+/* variants and costs under the demo (full mode) */
 .info{display:flex;flex-direction:column;gap:18px;padding-top:36px;margin-top:12px;border-top:1px solid var(--line)}
 .info-h{display:flex;flex-direction:column;gap:8px;max-width:70ch}
 .info-h p{color:var(--muted)}
 .info h2{font:500 clamp(19px,2.4vw,23px)/1.25 var(--display);text-wrap:balance}
 .info h3{font:500 17px/1.3 var(--display);margin-top:20px}
 .tbl{overflow-x:auto;border:1px solid var(--line);border-radius:14px;background:var(--surface)}
-table{border-collapse:collapse;width:100%;min-width:640px;font-size:15px}
-th,td{text-align:left;vertical-align:top;padding:13px 18px;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
-th{font-size:11.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
-tr:last-child td{border-bottom:0}
-td:first-child{font-weight:700}
-.sum td{background:var(--surface-2);font-weight:700}
+.tbl table{border-collapse:collapse;width:100%;min-width:640px;font-size:15px}
+.tbl th,.tbl td{text-align:left;vertical-align:top;padding:13px 18px;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
+.tbl th{font-size:11.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.tbl tr:last-child td{border-bottom:0}
+.tbl td:first-child{font-weight:700}
+.tbl .sum td{background:var(--surface-2);font-weight:700}
 .callout{max-width:76ch;padding:14px 18px;border-radius:12px;background:var(--wheat-soft);color:var(--wheat-ink)}
 .small{font-size:13.5px;color:var(--muted);max-width:82ch}
 
@@ -295,29 +343,49 @@ td:first-child{font-weight:700}
   .tour{position:static}
   .tour li:not(.on){display:none}
   .try{display:none}
+  .clean .top{flex-direction:column;align-items:center;text-align:center;gap:10px}
+  .clean .ttl{align-items:center;max-width:none}
+  .clean .ctl{align-items:center}
+  .clean .cap{text-align:center}
 }
 @media (max-width:700px){
-  .site{overflow:auto}
-  .site-app{flex:none}
-  .site-body{display:block;flex:none}
-  .site-side{border-right:0;border-bottom:1px solid var(--line);overflow:visible;padding:14px 16px}
-  .site-main{overflow:visible;padding:14px 16px 20px}
-  .site-nav{padding:12px 16px}
+  .search input,.site-nav input,select{font-size:16px}
+}
+/* on a phone the frame would be a phone inside a phone: drop it and let the app take the width */
+@media (max-width:480px){
+  .clean{gap:12px;padding-block:10px 16px}
+  /* the device ends at the bottom edge of the screen; the footnote sits just below it */
+  .clean .fold{gap:10px;min-height:calc(100vh - 10px);min-height:calc(100dvh - 10px)}
+  .clean .top{gap:8px}
+  .clean h1{font-size:17px}
+  .clean .lead{font-size:13.5px;line-height:1.45}
+  .clean .cap{font-size:12.5px;line-height:1.4}
+  .clean .ctl{align-self:stretch;align-items:stretch}
+  .clean .ctl .seg{display:flex}
+  .clean .ctl .seg button{flex:1;min-width:0;padding-block:10px}
+  .clean .stagebox{margin-inline:-16px}
+  .clean .phone,.clean .browser{width:100%;max-height:none;min-height:340px;border:0;border-block:1px solid var(--line);border-radius:0;box-shadow:none}
+  .clean .status,.clean .phone::after,.clean .br-bar i{display:none}
+  .clean .br-bar span{margin-left:0}
+  .clean .phone .scr{inset:0}
+  .clean .scrim{inset:0}
+  .clean .toast{bottom:16px}
+  .clean .foot.short{font-size:12.5px}
 }
 </style>
 
 <div class="page" id="page">
 
+  <div class="fold">
   <header class="top">
     <div class="ttl">
-      <div class="brand"><b>Koinonia</b><span>демо каталогу учасників</span></div>
-      <h1>Як каталог виглядатиме на практиці</h1>
-      <p class="lead">Клацайте все, що бачите: кнопки, пошук, фільтри, картки, карту. Сценарій проводить по головних екранах крок за кроком.</p>
+      <h1>Каталог учасників Koinonia <span class="pill">Демо</span></h1>
+      <p class="lead">Знайдіть серед своїх підрядника, партнера чи однодумця. Це демо: люди вигадані, натискайте все.</p>
     </div>
     <div class="ctl">
-      <div class="seg" role="tablist" aria-label="Варіант">
-        <button role="tab" id="tab-mini" data-view="mini" aria-selected="true">Mini App</button>
-        <button role="tab" id="tab-site" data-view="site" aria-selected="false">Сайт</button>
+      <div class="seg" role="tablist" aria-label="Де відкривається каталог">
+        <button role="tab" id="tab-mini" data-view="mini" aria-selected="true">У Telegram</button>
+        <button role="tab" id="tab-site" data-view="site" aria-selected="false">На сайті</button>
       </div>
       <div class="gate">
         <span class="lbl">Хто відкриває</span>
@@ -326,10 +394,11 @@ td:first-child{font-weight:700}
           <button id="gate-out" data-member="0" aria-pressed="false">Вийшов із групи</button>
         </div>
       </div>
+      <p class="cap" id="cap"></p>
     </div>
   </header>
 
-  <div class="work" id="work" data-view="mini">
+  <main class="work" id="work" data-view="mini">
 
     <aside class="tour">
       <div class="tour-h"><span class="lbl">Сценарій</span><span class="cnt" id="tour-cnt"></span></div>
@@ -345,16 +414,15 @@ td:first-child{font-weight:700}
         <div class="status"><span>9:41</span><i aria-hidden="true"></i></div>
 
         <div class="scr" id="s-chat">
-          <div class="tg-head"><span class="bk" aria-hidden="true">‹</span><span class="ava sm k" aria-hidden="true">K</span><div><b>Koinonia</b><small>спільнота підприємців</small></div><span class="dots" aria-hidden="true">•••</span></div>
+          <div class="tg-head"><span class="ava sm k" aria-hidden="true">K</span><div><b>Koinonia</b><small>спільнота підприємців</small></div></div>
           <div class="pin"><i></i><div><b>Закріплене повідомлення</b><span>Каталог учасників спільноти</span></div></div>
           <div class="msgs">
-            <div class="day">сьогодні</div>
-            <div class="bub"><b class="who">Koinonia · знайомство</b>Друзі, раді представити нового учасника спільноти! Андрій Коваленко, власник компанії «Світлий дім» із Києва. Вікна і двері для новобудов та приватних будинків. Церква «Нове життя».</div>
-            <div class="bub"><b class="who w2">Олена</b>Вітаємо, Андрію! Якраз шукаємо вікна для нової кав'ярні.</div>
+            <div class="day">Демо: так каталог відкривається з групи в Telegram</div>
+            <div class="bub"><b class="who">Koinonia · знайомство</b>Друзі, раді представити нового учасника спільноти! Андрій Коваленко, власник компанії «Світлий дім» із Києва. Вікна і двері для новобудов та приватних будинків.</div>
             <div class="bub"><b class="who">Koinonia · каталог</b>Каталог учасників спільноти. Знайдіть підрядника, партнера чи однодумця. Відкривається лише учасникам цієї групи.</div>
             <button class="ikb-btn" data-openapp>Відкрити каталог</button>
           </div>
-          <div class="inbar"><span>Повідомлення</span></div>
+          <div class="inbar" aria-hidden="true"><span>Повідомлення</span></div>
         </div>
 
         <div class="scr" id="s-app" hidden>
@@ -369,9 +437,9 @@ td:first-child{font-weight:700}
                 <button class="chip" id="chip-church" data-sheet="church">Церква</button>
                 <button class="chip" id="chip-int" data-sheet="int">Захоплення</button>
               </div>
-              <div class="subtabs" role="tablist">
-                <button role="tab" id="sub-list" data-sub="list" aria-selected="true">Учасники · <span id="mini-count">0</span></button>
-                <button role="tab" id="sub-map" data-sub="map" aria-selected="false">Області</button>
+              <div class="subtabs">
+                <button id="sub-list" data-sub="list" aria-pressed="true">Учасники · <span id="mini-count">0</span></button>
+                <button id="sub-map" data-sub="map" aria-pressed="false">Області</button>
                 <button class="reset" id="mini-reset" data-reset hidden>Скинути</button>
               </div>
               <div id="mini-cards"></div>
@@ -381,11 +449,11 @@ td:first-child{font-weight:700}
           </div>
           <div id="app-lock" class="lock" hidden></div>
           <button class="scrim" id="scrim" data-scrim aria-label="Закрити" hidden></button>
-          <div class="sheet" id="sheet" hidden></div>
+          <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="Вибір" hidden></div>
         </div>
 
         <div class="scr" id="s-dm" hidden></div>
-        <div class="toast" hidden></div>
+        <div class="toast" role="status" aria-live="polite" hidden></div>
       </div>
 
       <!-- site -->
@@ -403,7 +471,7 @@ td:first-child{font-weight:700}
           <div class="site-app" id="site-app" hidden>
             <div class="site-nav">
               <b class="logo">Koinonia</b>
-              <div class="nav-tabs"><button id="nav-list" data-page="list" aria-selected="true">Учасники</button><button id="nav-map" data-page="map" aria-selected="false">Області</button></div>
+              <div class="nav-tabs"><button id="nav-list" data-page="list" aria-pressed="true">Учасники</button><button id="nav-map" data-page="map" aria-pressed="false">Області</button></div>
               <input type="search" id="site-q" placeholder="Пошук: ім'я, компанія, справа, захоплення" autocomplete="off" aria-label="Пошук">
               <span class="me">Ви в групі</span>
               <button class="out" data-logout>Вийти</button>
@@ -423,35 +491,38 @@ td:first-child{font-weight:700}
               </div>
             </div>
             <div class="site-mapwrap" id="site-mappage" hidden><div class="mapbox" id="site-map"></div></div>
-            <div class="site-modal" id="site-modal" hidden><div class="drawer"><div class="detail" id="site-detail"></div></div></div>
           </div>
+          <div class="site-modal" id="site-modal" hidden><div class="drawer" id="drawer" role="dialog" aria-modal="true" aria-label="Картка учасника"><div class="detail" id="site-detail"></div></div></div>
           <div id="site-lock" class="lock" hidden></div>
           <div class="tgc-scrim" id="tg-confirm" hidden>
-            <div class="tgc">
-              <b>Telegram</b>
+            <div class="tgc" role="dialog" aria-modal="true" aria-label="Підтвердження входу">
+              <b>Telegram (демо)</b>
               <p>«Koinonia · каталог» просить підтвердити вхід. Сайт отримає ваше ім'я та фото профілю. Номер телефону не передається.</p>
+              <small>У демо нічого нікуди не надсилається.</small>
               <div class="row"><button class="btn" data-cancel>Скасувати</button><button class="btn tg" data-confirm>Підтвердити</button></div>
             </div>
           </div>
-          <div class="toast" hidden></div>
+          <div class="toast" role="status" aria-live="polite" hidden></div>
         </div>
       </div>
 
-      <p class="foot short">Демо на вигаданих даних. Кнопки зв'язку нічого не відкривають.</p>
-      <p class="foot long">Демо на вигаданих даних: 18 анкет придумано, одна справжня (Олексій Марченко, ZernoAI). Кнопки зв'язку нічого не відкривають і нікуди не дзвонять, номери телефонів приховано. Фото в каталозі з'являться на другому етапі, тому тут стоять ініціали.</p>
     </div>
+  </main>
   </div>
+
+  <p class="foot short">Демо: анкети вигадані (крім картки автора), замість фото поки ініціали. Кнопки нікому не дзвонять і не пишуть.</p>
+  <p class="foot long">Демо на вигаданих даних: 18 анкет придумано, одна справжня (Олексій Марченко, ZernoAI). Кнопки зв'язку нічого не відкривають і нікуди не дзвонять, номери телефонів приховано. Фото в каталозі з'являться на другому етапі, тому тут стоять ініціали.</p>
 
   <section class="info" id="cost">
     <div class="info-h">
       <h2>Варіанти та вартість</h2>
-      <p>Mini App однаковий в обох варіантах. Щомісячних платежів немає: каталог працює на безкоштовних сервісах Google або на вашому хостингу.</p>
+      <p>Каталог у Telegram однаковий в обох варіантах. Щомісячних платежів немає: каталог працює на безкоштовних сервісах Google або на вашому хостингу.</p>
     </div>
     <div class="tbl">
       <table>
         <thead><tr><th></th><th>Варіант 1. Mini App</th><th>Варіант 2. Mini App і сайт</th></tr></thead>
         <tbody>
-          <tr><td>Що входить</td><td>Каталог у Telegram: усе, що показано на вкладці «Mini App».</td><td>Те саме, а також сайт із вкладки «Сайт».</td></tr>
+          <tr><td>Що входить</td><td>Каталог у Telegram: усе, що показано на вкладці «У Telegram».</td><td>Те саме, а також сайт із вкладки «На сайті».</td></tr>
           <tr><td>Що потрібно</td><td>Google-акаунт для копії даних, місце для однієї сторінки, бот-каталог у групі.</td><td>Те саме, а також хостинг із HTTPS і домен.</td></tr>
           <tr><td>Строк розробки</td><td>8–10 робочих днів</td><td>3–4 тижні</td></tr>
           <tr class="sum"><td>Щомісячна плата</td><td>0 грн</td><td>0 грн, якщо хостинг і домен уже є</td></tr>
@@ -505,30 +576,37 @@ const RAW = [
   ["Дарина Лисенко","Власниця","майстерня «Нитка»","Пошиття корпоративного одягу, мерчу та вишиванок. Невеликі партії, власне виробництво.","Полтавська","Світло світу","хор",["музика","рукоділля","волонтерство"],"Виробництво","tci","2026-07-05"],
   ["Павло Гончар","Власник","друкарня «Літера»","Поліграфія та друк: книги, брошури, упаковка, сувенірна продукція для церков і бізнесу.","Тернопільська","Живе слово","член церкви",["книги","медіа"],"Поліграфія","s","2026-06-21"]
 ];
+/* avatar colours: a fixed set that keeps white initials readable */
+const AV = ["#1D6B58","#2F6F8F","#8A5A2B","#7A4E7E","#A1543F","#4E6B3A","#5B5F97","#3F7A7A"];
 
+/* Word stems. A plain stem matches the start of a word (with a limit on how much longer the word may be),
+   "=word" matches that word only, "stem$" allows at most two more letters. */
 const GAL = {
-  "Будівництво і ремонт":["будів","ремонт","монтаж"],"IT і розробка":["розробк","програм","айті"],"Кав'ярні і ресторани":["кавяр","ресторан","кафе"],
+  "Будівництво і ремонт":["будів","ремонт","монтаж"],"IT і розробка":["розробк","програм","айті","=it","=іт"],"Кав'ярні і ресторани":["кавяр","ресторан","кафе"],
   "Логістика":["логіст","перевез"],"Дизайн":["дизайн"],"Агро":["агро","ферм","сільськогоспод","вирощ"],"Фінанси і бухгалтерія":["бухгалт","фінанс"],
   "Право":["юрид","юрист","адвокат"],"Туризм і готелі":["готел","туриз","відпоч"],"Виробництво":["виробни","виробля"],"Маркетинг і реклама":["маркетинг","реклам"],
   "Енергетика":["енерг"],"Медицина":["медиц","лікар","клінік"],"Поліграфія":["поліграф","друк"],"Освіта":["освіт","курс","навчан"]
 };
 const FINE = {
-  "Вікна і двері":["вікн","вікон","двер","металопласт"],"Покрівля і фасади":["покрів","фасад"],"Опалення":["опален","теплов"],"Сонячні панелі":["сонячн"],
-  "AI-автоматизація":["штучн","ai"],"Сайти":["сайт"],"Telegram-боти":["бот"],"Автоматизація":["автоматиз"],"Кава і випічка":["кав","пекар","хліб"],
+  "Вікна і двері":["вікн","вікон","двер","металопласт","окн$","окон"],"Покрівля і фасади":["покрів","фасад"],"Опалення":["опален","теплов"],"Сонячні панелі":["сонячн"],
+  "AI-автоматизація":["штучн","=ai"],"Сайти":["сайт"],"Telegram-боти":["бот"],"Автоматизація":["автоматиз"],"Кава і випічка":["кав","кавяр","пекар","хліб"],
   "Склад і митниця":["склад","митн"],"Інтер'єри":["інтерє"],"Соки і фрукти":["сок","фрукт","ягод"],"Сільгосптехніка":["технік","запчастин"],
-  "ФОП і податки":["фоп","податк"],"Договори і суди":["договор","суд"],"Ретрити і табори":["ретрит","табор"],"Одяг і вишиванки":["одяг","пошит","вишиван","мерч"],
+  "ФОП і податки":["=фоп","податк"],"Договори і суди":["договор","суд"],"Ретрити і табори":["ретрит","табор"],"Одяг і вишиванки":["одяг","пошит","вишиван","мерч"],
   "Меблі":["мебл","кухн"],"Соцмережі і брендинг":["соцмереж","бренд"],"Стоматологія":["стоматолог"],"Книги і упаковка":["книг","брошур","упаков"],"Англійська мова":["англійськ"]
 };
 const ALLD = Object.entries(GAL).concat(Object.entries(FINE));
 
 const PLACES = [
-  [["київ","києв"],["м. Київ","Київська"]],[["буч"],["Київська"]],[["льв"],["Львівська"]],[["одес"],["Одеська"]],
-  [["харк"],["Харківська"]],[["дніпр"],["Дніпропетровська"]],[["вінни"],["Вінницька"]],[["полтав"],["Полтавська"]],
-  [["запор"],["Запорізька"]],[["черкас"],["Черкаська"]],[["рівн"],["Рівненська"]],[["чернів"],["Чернівецька"]],
-  [["черніг"],["Чернігівська"]],[["терноп"],["Тернопільська"]],[["житомир"],["Житомирська"]],[["франків","яремч"],["Івано-Франківська"]],
-  [["луцьк","волин"],["Волинська"]],[["ужгород","закарпат"],["Закарпатська"]],[["хмельни"],["Хмельницька"]],
-  [["суми","сумськ","сумах","сумщин"],["Сумська"]],[["миколаїв","миколаєв"],["Миколаївська"]],[["херсон"],["Херсонська"]],
-  [["кропивн","кіровоград"],["Кіровоградська"]],[["донец","донеч"],["Донецька"]],[["луган"],["Луганська"]],[["крим"],["АР Крим"]]
+  [["=київ","києв$","київськ","київщин","киев$","киевск"],["м. Київ","Київська"]],[["=буча","=бучі","=бучу"],["Київська"]],
+  [["=львів","львов$","львівськ","львівщин","львовск"],["Львівська"]],[["одес$","одеськ","одещин","одесс"],["Одеська"]],
+  [["=харків","харков$","харківськ","харківщин","харьков"],["Харківська"]],[["дніпр$","дніпропетров","дніпровськ","днепр"],["Дніпропетровська"]],
+  [["вінниц","вінниччин"],["Вінницька"]],[["полтав"],["Полтавська"]],[["запоріж","запоріз","запорож"],["Запорізька"]],
+  [["черкас","черкащин"],["Черкаська"]],[["=рівне","=рівного","=рівному","=рівним","рівненськ","рівненщин"],["Рівненська"]],
+  [["чернівц","чернівець","буковин"],["Чернівецька"]],[["черніг"],["Чернігівська"]],[["терноп"],["Тернопільська"]],[["житомир"],["Житомирська"]],
+  [["франків","прикарпат","яремч"],["Івано-Франківська"]],[["луцьк","волин"],["Волинська"]],[["ужгород","закарпат"],["Закарпатська"]],
+  [["хмельни"],["Хмельницька"]],[["=суми","=сум","=сумах","сумськ","сумщин"],["Сумська"]],[["миколаїв","миколаєв"],["Миколаївська"]],
+  [["херсон"],["Херсонська"]],[["кропивн","кіровоград"],["Кіровоградська"]],[["донецьк","донеччин"],["Донецька"]],
+  [["луганськ","луганщин"],["Луганська"]],[["=крим","=криму","=кримі","кримськ"],["АР Крим"]]
 ];
 const OBL = [
   ["Волинська","Вол",1,0],["Рівненська","Рів",2,0],["Житомирська","Жит",3,0],["м. Київ","Київ",4,0],["Чернігівська","Чрг",5,0],["Сумська","Сум",6,0],
@@ -536,12 +614,17 @@ const OBL = [
   ["Закарпатська","Зак",0,2],["Івано-Франківська","ІФ",1,2],["Чернівецька","Чрв",2,2],["Черкаська","Чрк",4,2],["Кіровоградська","Кір",5,2],["Дніпропетровська","Дн",6,2],["Донецька","Дон",7,2],
   ["Одеська","Од",3,3],["Миколаївська","Мик",4,3],["Херсонська","Хрс",5,3],["Запорізька","Зап",6,3],["АР Крим","Крим",5,4]
 ];
-const OBLSET = new Set(OBL.map(o => o[0]));
-const STOP = new Set("потрібен потрібна потрібно потрібні треба шукаю шукаємо хто хтось є з із зі у в на для і й та по до підрядник підрядника підрядники компанія компанію фірма фірму людина людину може можете порадьте порадити підкажіть мені нам де знайти хочу зробити область області обл місто місті який яка які чи а або це що щоб допоможе допомогти будь ласка".split(" "));
+const STOP = new Set("потрібен потрібна потрібно потрібні треба шукаю шукаємо хто хтось є з із зі у в на і й та по до я ми ви не за як про від при підрядник підрядника підрядники компанія компанію фірма фірму людина людину може можете порадьте порадити підкажіть мені нам де знайти хочу зробити область області обл місто місті який яка які чи а або це що щоб допоможе допомогти будь ласка".split(" "));
 const PHONE_MASK = "+380 •• ••• •• ••";
 
-const tok = s => String(s).toLowerCase().replace(/['’ʼ`]/g,"").split(/[^a-zа-яіїєґ0-9]+/).filter(Boolean);
+/* a word typed with Latin look-alike letters inside a Cyrillic word is read as Cyrillic */
+const LAT = { i:"і", a:"а", e:"е", o:"о", c:"с", p:"р", x:"х", y:"у" };
+const fix = w => /[а-яіїєґ]/.test(w) ? w.replace(/[iaeocpxy]/g, ch => LAT[ch]) : w;
+const tok = s => String(s).toLowerCase().replace(/['’ʼ`]/g,"").split(/[^a-zа-яіїєґ0-9]+/).filter(Boolean).map(fix);
 const stem = t => t.length > 6 ? t.slice(0, t.length - 2) : t.length > 4 ? t.slice(0, 4) : t;
+const hit = (t, s) => s[0] === "=" ? t === s.slice(1)
+  : s.endsWith("$") ? t.startsWith(s.slice(0, -1)) && t.length <= s.length + 1
+  : t.startsWith(s) && t.length <= s.length + (s.length <= 3 ? 2 : 8);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const $ = id => document.getElementById(id);
 const plural = (n, a, b, c) => { const d = n % 10, h = n % 100; return d === 1 && h !== 11 ? a : d >= 2 && d <= 4 && (h < 12 || h > 14) ? b : c; };
@@ -549,13 +632,12 @@ const people = n => n + " " + plural(n, "учасник", "учасники", "�
 
 function fineOf(text){
   const ts = tok(text), out = [];
-  for (const [tag, stems] of Object.entries(FINE)){ const n = ts.filter(t => stems.some(s => t.startsWith(s))).length; if (n) out.push([tag, n]); }
+  for (const [tag, stems] of Object.entries(FINE)){ const n = ts.filter(t => stems.some(s => hit(t, s))).length; if (n) out.push([tag, n]); }
   return out.sort((a, b) => b[1] - a[1]).slice(0, 2).map(x => x[0]);
 }
 const M = RAW.map((r, i) => {
   const [name, role, co, desc, reg, church, status, hob, ind, links, added] = r;
-  let h = 0; for (const ch of name) h = (h * 31 + ch.codePointAt(0)) % 360;
-  return { id:i, name, role, co, desc, reg, church, status, hob, ind, added, hue:h,
+  return { id:i, name, role, co, desc, reg, church, status, hob, ind, added,
     links: links.replace(/^t?/, x => x + "p"),
     ini: name.split(" ").map(w => w[0]).join(""),
     isNew: added >= "2026-11-16",
@@ -564,31 +646,34 @@ const M = RAW.map((r, i) => {
     toks: tok([name, co, desc, hob.join(" "), church, reg, ind].join(" ")) };
 });
 const byId = id => M[+id];
-const newest = (a, b) => a.added < b.added ? 1 : -1;
-const loc = m => m.reg === "м. Київ" ? "Київ" : OBLSET.has(m.reg) ? m.reg + " обл." : m.reg;
+const newest = (a, b) => a.added < b.added ? 1 : a.added > b.added ? -1 : 0;
+const loc = m => m.reg === "м. Київ" ? "Київ" : m.reg === "АР Крим" ? m.reg : m.reg + " обл.";
 const sub = m => esc(m.role ? m.role + " · " + m.co : m.co);
+const FIELD = { tag: m => [m.ind], obl: m => [m.reg], church: m => [m.church], int: m => m.hob };
 
-function find(q, f){
-  let locs = null; const words = [], qtags = new Set();
+/* search: drop filler words, recognise a place, map each remaining word to an industry or tag, or else to words in a profile */
+function parse(q){
+  let locs = null, after = false; const words = [], qtags = new Set();
   for (const t of tok(q)){
+    if (t === "для"){ after = true; continue; }          /* what follows "для" is the client's trade, not the contractor's */
     if (STOP.has(t)) continue;
-    const p = PLACES.find(([st]) => st.some(s => t.startsWith(s)));
+    const p = PLACES.find(([st]) => st.some(s => hit(t, s)));
     if (p){ locs = (locs || []).concat(p[1]); continue; }
-    words.push(t);
-    for (const [tag, stems] of ALLD) if (stems.some(s => t.startsWith(s))) qtags.add(tag);
+    const tags = ALLD.filter(([, stems]) => stems.some(s => hit(t, s))).map(x => x[0]);
+    if (!tags.length && t.length < 3) continue;          /* too short to mean anything on its own */
+    tags.forEach(x => qtags.add(x));
+    words.push({ st: stem(t), tags, w: after ? 0.34 : 1 });
   }
-  let list = M.filter(m => (!f.tag || m.ind === f.tag) && (!f.obl || m.reg === f.obl) &&
-    (!f.church || m.church === f.church) && (!f.int || m.hob.includes(f.int)) && (!locs || locs.includes(m.reg)));
-  if (words.length){
-    list = list.map(m => {
-      let s = 0;
-      for (const t of m.tags) if (qtags.has(t)) s += 3;
-      for (const w of words){ const st = stem(w);
-        if (m.nameToks.some(x => x.startsWith(st))) s += 2; else if (m.toks.some(x => x.startsWith(st))) s += 1; }
-      return [m, s];
-    }).filter(x => x[1] > 0).sort((a, b) => b[1] - a[1] || newest(a[0], b[0])).map(x => x[0]);
-  } else list.sort(newest);
-  return { list, locs, qtags:[...qtags] };
+  return { locs, words, qtags:[...qtags] };
+}
+function find(q, f, anywhere){
+  const p = parse(q);
+  const base = M.filter(m => (!f.tag || m.ind === f.tag) && (!f.obl || m.reg === f.obl) && (!f.church || m.church === f.church) && (!f.int || m.hob.includes(f.int)));
+  const score = m => p.words.reduce((s, w) => s + w.w * (m.tags.some(x => w.tags.includes(x)) ? 3 : m.nameToks.some(x => x.startsWith(w.st)) ? 2 : m.toks.some(x => x.startsWith(w.st)) ? 1 : 0), 0);
+  const rank = l => p.words.length ? l.map(m => [m, score(m)]).filter(x => x[1] > 0).sort((a, b) => b[1] - a[1] || newest(a[0], b[0])).map(x => x[0]) : l.slice().sort(newest);
+  const list = rank(p.locs && !anywhere ? base.filter(m => p.locs.includes(m.reg)) : base);
+  return { list, locs: anywhere ? null : p.locs, qtags: p.qtags, active: !!(p.words.length || p.locs),
+    elsewhere: p.locs && !anywhere && !list.length ? rank(base).length : 0 };
 }
 function similar(m){
   return M.filter(x => x !== m).map(x => [x,
@@ -596,29 +681,54 @@ function similar(m){
     .filter(x => x[1] > 0).sort((a, b) => b[1] - a[1] || newest(a[0], b[0])).slice(0, 3).map(x => x[0]);
 }
 function countBy(vals){ const c = {}; vals.forEach(v => c[v] = (c[v] || 0) + 1);
-  return Object.entries(c).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], "uk")); }
+  return Object.entries(c).sort((a, b) => a[0].localeCompare(b[0], "uk")); }
 const FL = { tag:["Галузь","Усі галузі"], obl:["Область","Усі області"], church:["Церква","Усі церкви"], int:["Захоплення","Усі захоплення"] };
-const OPT = { tag:countBy(M.map(m => m.ind)), obl:countBy(M.map(m => m.reg)), church:countBy(M.map(m => m.church)), int:countBy(M.flatMap(m => m.hob)) };
 
 /* ---------- state ---------- */
-const S = { view:"mini", member:true, step:{ mini:0, site:0 }, q:"", tag:"", obl:"", church:"", int:"",
-  scr:"chat", open:null, sub:"list", sheet:null, dm:null,      /* phone */
-  auth:"out", page:"list", sOpen:null };                        /* site */
-let lastScr = "chat";
-/* clean mode: no scenario rail or texts, and both views open straight on the catalog */
-const CLEAN = document.getElementById("page").classList.contains("clean");
+const S = { view:"mini", member:true, step:{ mini:0, site:0 }, q:"", tag:"", obl:"", church:"", int:"", any:false,
+  scr:"chat", open:null, sub:"list", sheet:null, dm:null, listTop:0, restoreTop:null,   /* phone */
+  auth:"out", page:"list", sOpen:null };                                                /* site */
+let lastScr = "chat", lastKey = "", pendingFocus = null, lastClick = -1e9;
+/* clean mode: no scenario rail, and both views open straight on the catalog */
+const CLEAN = $("page").classList.contains("clean");
 if (CLEAN){ S.scr = "app"; S.auth = "in"; lastScr = "app"; }
 const hasFilters = () => !!(S.q.trim() || S.tag || S.obl || S.church || S.int);
-function clearFilters(){ Object.assign(S, { q:"", tag:"", obl:"", church:"", int:"" }); }
+function clearFilters(){ Object.assign(S, { q:"", tag:"", obl:"", church:"", int:"", any:false }); }
 function resetAll(){ clearFilters(); Object.assign(S, { member:true, scr:"chat", open:null, sub:"list", sheet:null, dm:null, auth:"out", page:"list", sOpen:null }); }
 
-/* ---------- scenario ---------- */
+/* ---------- the system Back gesture closes the top layer instead of leaving the page (clean mode only) ---------- */
+let depth = 0, silent = 0;
+const canHist = CLEAN && !!(window.history && history.pushState);
+function pushLayer(){ if (!canHist) return; try { history.pushState({ kn: depth + 1 }, ""); depth++; } catch (e) {} }
+function dropLayer(){ if (depth > 0){ depth--; silent++; try { history.back(); } catch (e) { silent--; } } }
+function dropAll(){ if (depth > 0){ const n = depth; depth = 0; silent++; try { history.go(-n); } catch (e) { silent--; } } }
+/* closes whatever is on top in the current view; says whether anything was closed */
+function closeTop(){
+  if (S.view === "mini"){
+    if (S.sheet){ pendingFocus = S.sheet.type === "filter" ? "#chip-" + S.sheet.f : '#app-detail [data-link="p"]'; S.sheet = null; return true; }
+    if (S.scr === "dm"){ S.scr = "app"; pendingFocus = '#app-detail [data-link="t"]'; return true; }
+    if (S.open != null){ pendingFocus = '#mini-cards [data-open="' + S.open + '"]'; S.open = null; S.restoreTop = S.listTop; return true; }
+  } else {
+    if (S.auth === "confirm"){ S.auth = "out"; pendingFocus = "[data-login]"; return true; }
+    if (S.sOpen != null){ pendingFocus = '#site-cards [data-open="' + S.sOpen + '"]'; S.sOpen = null; return true; }
+  }
+  return false;
+}
+function closeLayers(){ S.sheet = null; if (S.scr === "dm") S.scr = "app"; S.open = null; S.sOpen = null; if (S.auth === "confirm") S.auth = "out"; dropAll(); }
+window.addEventListener("popstate", e => {
+  if (silent > 0){ silent--; return; }
+  const d = (e.state && e.state.kn) || 0;
+  if (d > depth){ depth = d; return; }          /* Forward: nothing to reopen */
+  depth = d; if (closeTop()) render();
+});
+
+/* ---------- scenario (full mode) ---------- */
 const Q1 = "потрібен підрядник з монтажу вікон у Києві";
 const TOUR = {
   mini:[
     { t:"Вхід із групи", c:"У групі закріплене повідомлення з кнопкою. Нічого встановлювати не треба. Натисніть «Відкрити каталог».", run(){ S.scr = "chat"; } },
     { t:"Каталог відкрито", c:"Telegram сам підтверджує, хто відкрив каталог. Нові учасники стоять зверху.", run(){ S.scr = "app"; } },
-    { t:"Пошук простою мовою", c:"Людина пише так, як сказала б уголос. Каталог впізнає місто і напрям.", run(){ S.scr = "app"; S.q = Q1; } },
+    { t:"Пошук простою мовою", c:"Людина пише так, як сказала б уголос. Каталог впізнає місто і галузь.", run(){ S.scr = "app"; S.q = Q1; } },
     { t:"Фільтри", c:"Галузь, область, церква, захоплення. Оберіть будь-яку галузь зі списку.", run(){ S.scr = "app"; S.sheet = { type:"filter", f:"tag" }; } },
     { t:"Картка учасника", c:"Лише те, що людина погодила до публікації. Порожні поля не показуються.", run(){ S.scr = "app"; S.open = 1; } },
     { t:"Зв'язок в один дотик", c:"Кнопка «Написати в Telegram» відкриває особистий чат. Далі розмова йде поза каталогом.", run(){ S.scr = "dm"; S.open = 1; S.dm = 1; } },
@@ -628,17 +738,17 @@ const TOUR = {
   site:[
     { t:"Вхід через Telegram", c:"Пароля немає. Натисніть «Увійти через Telegram».", run(){ S.auth = "out"; } },
     { t:"Підтвердження", c:"Telegram питає дозвіл. Сайт отримує ім'я і фото профілю, але не номер телефону.", run(){ S.auth = "confirm"; } },
-    { t:"Каталог на великому екрані", c:"Той самий каталог, що в Mini App: більше карток одразу, фільтри завжди збоку.", run(){ S.auth = "in"; } },
-    { t:"Пошук і фільтри", c:"Пошук простою мовою працює так само, як у Mini App.", run(){ S.auth = "in"; S.q = Q1; } },
+    { t:"Каталог на великому екрані", c:"Той самий каталог, що в Telegram: більше карток одразу, фільтри завжди під рукою.", run(){ S.auth = "in"; } },
+    { t:"Пошук і фільтри", c:"Пошук простою мовою працює так само, як у Telegram.", run(){ S.auth = "in"; S.q = Q1; } },
     { t:"Картка учасника", c:"Відкривається збоку, список лишається на місці.", run(){ S.auth = "in"; S.sOpen = 1; } },
     { t:"Області України", c:"Окрема сторінка з картою. Дотик до області повертає до списку її учасників.", run(){ S.auth = "in"; S.page = "map"; } },
     { t:"Людина вийшла з групи", c:"Сайт перевіряє членство під час кожного відкриття і закриває доступ.", run(){ S.auth = "in"; S.member = false; } }
   ]
 };
-function goStep(i){ S.step[S.view] = i; resetAll(); TOUR[S.view][i].run(); render(); $("app-body").scrollTop = 0; }
+function goStep(i){ S.step[S.view] = i; resetAll(); TOUR[S.view][i].run(); render(); $("app-body").scrollTop = 0; $("sheet").scrollTop = 0; $("drawer").scrollTop = 0; }
 
 /* ---------- shared pieces ---------- */
-const ava = (m, cls) => `<span class="ava ${cls || ""}" style="background:hsl(${m.hue} 32% 40%)" aria-hidden="true">${esc(m.ini)}</span>`;
+const ava = (m, cls) => `<span class="ava ${cls || ""}" style="background:${AV[m.id % AV.length]}" aria-hidden="true">${esc(m.ini)}</span>`;
 const tagsHtml = m => `<span class="tags">${m.tags.map((t, i) => `<i${i ? ' class="f"' : ""}>${esc(t)}</i>`).join("")}</span>`;
 function card(m){
   return `<button class="mcard" data-open="${m.id}">${ava(m)}<span class="mc">
@@ -648,7 +758,7 @@ function card(m){
 }
 const LINKS = {
   t:["Написати в Telegram","Демо: відкриється Telegram із чатом цієї людини"],
-  p:["Подзвонити","Демо: на комп'ютері номер показується і копіюється"],
+  p:["Подзвонити","Демо: тут буде видно номер, його можна скопіювати"],
   s:["Сайт компанії","Демо: відкриється сайт компанії"],
   c:["Instagram компанії","Демо: відкриється Instagram компанії"],
   i:["Instagram","Демо: відкриється особиста сторінка в Instagram"],
@@ -657,7 +767,7 @@ const LINKS = {
 };
 function detail(m){
   const sim = similar(m);
-  return `<button class="back" data-close>‹ Усі учасники</button>
+  return `<button class="back" data-close>‹ Назад</button>
     <div class="d-head">${ava(m, "lg")}<div><h3>${esc(m.name)}</h3><p>${sub(m)}</p></div></div>
     ${tagsHtml(m)}
     <p class="d-desc">${esc(m.desc)}</p>
@@ -665,49 +775,51 @@ function detail(m){
       <div><dt>Область</dt><dd>${esc(loc(m))}</dd></div>
       <div><dt>Церква</dt><dd>«${esc(m.church)}», ${esc(m.status)}</dd></div>
       ${m.hob.length ? `<div><dt>Захоплення</dt><dd>${esc(m.hob.join(", "))}</dd></div>` : ""}
-      <div><dt>Телефон</dt><dd>${PHONE_MASK}</dd></div>
+      <div><dt>Телефон</dt><dd>${PHONE_MASK} <small>(у демо приховано)</small></dd></div>
     </dl>
-    <div class="acts">${[...m.links].map((k, i) => `<button class="btn${i ? "" : " main"}${k === "t" ? " tg" : ""}" data-link="${k}" data-id="${m.id}">${LINKS[k][0]}</button>`).join("")}</div>
+    <div class="acts">${[...m.links].filter(k => LINKS[k]).map((k, i) => `<button class="btn${i ? "" : " main"}${k === "t" ? " tg" : ""}" data-link="${k}" data-id="${m.id}">${LINKS[k][0]}</button>`).join("")}</div>
     ${sim.length ? `<h4>Схожі учасники</h4><div class="sim">${sim.map(card).join("")}</div>` : ""}`;
 }
 function locLabel(locs){
-  const u = [...new Set(locs)];
-  if (u.includes("м. Київ") && u.includes("Київська")) return "Київ і область";
-  return u.map(o => o === "м. Київ" || o === "АР Крим" || !OBLSET.has(o) ? o : o + " обл.").join(", ");
+  const u = [...new Set(locs)], kyiv = u.includes("м. Київ") && u.includes("Київська");
+  return (kyiv ? ["Київ і область"] : []).concat(u.filter(o => !(kyiv && (o === "м. Київ" || o === "Київська"))).map(o => o === "м. Київ" || o === "АР Крим" ? o : o + " обл.")).join(", ");
 }
-function parsedHtml(q, r){
-  if (!q.trim()) return "";
+function parsedHtml(r){
   const bits = (r.locs ? [locLabel(r.locs)] : []).concat(r.qtags);
   return bits.length ? `<span>Розпізнано:</span>${bits.map(b => `<i>${esc(b)}</i>`).join("")}` : "";
 }
+function emptyHtml(r){
+  if (r.elsewhere) return `<div class="empty"><p>У цій області таких немає. В інших областях: ${r.elsewhere}.</p><button class="btn" data-anywhere>Показати</button></div>`;
+  return `<div class="empty"><p>Нікого не знайшли. Спробуйте інше слово.</p>${hasFilters() ? '<button class="btn" data-reset>Скинути все</button>' : ""}</div>`;
+}
+/* the map counts whoever matches the current search and filters, apart from the oblast itself */
 function mapHtml(){
-  const cnt = {}; M.forEach(m => cnt[m.reg] = (cnt[m.reg] || 0) + 1);
-  const tiles = OBL.map(([name, ab, c, r]) => { const n = cnt[name] || 0, s = Math.min(n, 3);
-    return `<button class="tile s${s}${S.obl === name ? " sel" : ""}" style="grid-column:${c + 1};grid-row:${r + 1}" ${n ? `data-obl="${esc(name)}"` : "disabled"} title="${esc(name)}: ${n ? people(n) : "поки нікого"}"><span>${ab}</span>${n ? `<b>${n}</b>` : ""}</button>`; }).join("");
+  const cnt = {}; find(S.q, Object.assign({}, S, { obl:"" }), S.any).list.forEach(m => cnt[m.reg] = (cnt[m.reg] || 0) + 1);
+  const tiles = OBL.map(([name, ab, c, r]) => { const n = cnt[name] || 0, s = Math.min(n, 3), say = esc(name) + ": " + (n ? people(n) : "нікого");
+    return `<button class="tile s${s}${S.obl === name ? " sel" : ""}" style="grid-column:${c + 1};grid-row:${r + 1}" ${n ? `data-obl="${esc(name)}"` : "disabled"} title="${say}" aria-label="${say}"${S.obl === name ? ' aria-current="true"' : ""}><span>${ab}</span>${n ? `<b>${n}</b>` : ""}</button>`; }).join("");
   const all = Object.entries(cnt).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], "uk"));
-  const abroad = all.filter(([o]) => !OBLSET.has(o));
   return `<p>Натисніть область, щоб побачити її учасників.</p><div class="tiles">${tiles}</div>
     <div class="legend"><span>Учасників:</span><span><i></i>0</span><span><i class="s1"></i>1</span><span><i class="s2"></i>2</span><span><i class="s3"></i>3+</span></div>
-    ${abroad.length ? `<div class="abroad"><span class="lbl">За кордоном</span>${abroad.map(([o, n]) => `<button data-obl="${esc(o)}">${esc(o)} <b>${n}</b></button>`).join("")}</div>` : ""}
     <div class="obl-list">${all.map(([o, n]) => `<button data-obl="${esc(o)}"><span>${esc(o)}</span><b>${n}</b></button>`).join("")}</div>`;
 }
 const LOCK_SVG = '<svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>';
 const lockHtml = site => `${LOCK_SVG}<h3>Каталог доступний лише учасникам групи Koinonia</h3>
   <p>Telegram повідомив, що вас немає в групі. Щоб приєднатися до спільноти, заповніть анкету в боті реєстрації.</p>
   <button class="btn main" data-regbot>Відкрити бота реєстрації</button>${site ? '<button class="btn" data-logout>Вийти</button>' : ""}`;
-const emptyHtml = '<div class="empty">Нікого не знайшли. Спробуйте інше слово або скиньте фільтри.</div>';
 
 /* ---------- phone ---------- */
 function filterSheet(f){
+  const opts = countBy(find(S.q, Object.assign({}, S, { [f]:"" }), S.any).list.flatMap(FIELD[f]));
+  if (S[f] && !opts.some(o => o[0] === S[f])) opts.push([S[f], 0]);
   return `<div class="grab"></div><h4>${FL[f][0]}</h4>
-    <button class="opt${S[f] ? "" : " sel"}" data-pick="" data-f="${f}"><span>${FL[f][1]}</span></button>` +
-    OPT[f].map(([v, n]) => `<button class="opt${S[f] === v ? " sel" : ""}" data-pick="${esc(v)}" data-f="${f}"><span>${esc(v)}</span><b>${n}</b></button>`).join("");
+    <button class="opt${S[f] ? "" : " sel"}" data-pick="" data-f="${f}"${S[f] ? "" : ' aria-current="true"'}><span>${FL[f][1]}</span></button>` +
+    opts.map(([v, n]) => `<button class="opt${S[f] === v ? " sel" : ""}" data-pick="${esc(v)}" data-f="${f}"${S[f] === v ? ' aria-current="true"' : ""}><span>${esc(v)}</span><b>${n}</b></button>`).join("");
 }
 const callSheet = m => `<div class="grab"></div><div class="callbox"><b>${esc(m.name)}</b><span>${PHONE_MASK}</span>
-  <button class="btn main tg" data-callyes>Подзвонити</button><button class="btn main" data-scrim>Скасувати</button></div>`;
-const dmHtml = m => `<div class="tg-head"><button class="bk" data-backdm>‹ Каталог</button>${ava(m, "sm")}<div><b>${esc(m.name)}</b><small>у мережі нещодавно</small></div><span class="dots" aria-hidden="true">•••</span></div>
-  <div class="msgs"><div class="sys">Це особистий чат у Telegram. Далі ви спілкуєтеся напряму, каталог у листуванні участі не бере.</div></div>
-  <div class="inbar"><span>Повідомлення</span></div>`;
+  <button class="btn main go" data-callyes>Подзвонити</button><button class="btn main" data-scrim>Скасувати</button></div>`;
+const dmHtml = m => `<div class="tg-head"><button class="bk" data-backdm>‹ Каталог</button>${ava(m, "sm")}<div><b>${esc(m.name)}</b><small>у мережі нещодавно</small></div></div>
+  <div class="msgs"><div class="sys"><b>Демо</b>У справжньому каталозі тут відкриється ваш особистий чат із цією людиною в Telegram.</div></div>
+  <div class="inbar" aria-hidden="true"><span>Повідомлення</span></div>`;
 
 function renderPhone(){
   const lock = !S.member;
@@ -719,6 +831,9 @@ function renderPhone(){
     lastScr = S.scr;
   }
   if (S.scr === "dm" && S.dm != null) $("s-dm").innerHTML = dmHtml(byId(S.dm));
+  $("s-chat").inert = S.scr !== "chat";
+  if (S.scr === "chat"){ const ms = $("s-chat").querySelector(".msgs"); ms.scrollTop = ms.scrollHeight; }   /* a chat opens on its latest message */
+  $("app-body").inert = !!S.sheet || lock || S.scr === "dm";
   $("app-lock").hidden = !lock;
   $("app-list").hidden = S.open != null;
   $("app-detail").hidden = S.open == null;
@@ -728,15 +843,15 @@ function renderPhone(){
   if (sh) $("sheet").innerHTML = sh.type === "filter" ? filterSheet(sh.f) : callSheet(byId(sh.id));
   if (S.open != null){ $("app-detail").innerHTML = detail(byId(S.open)); return; }
   for (const f of Object.keys(FL)){ const b = $("chip-" + f); b.textContent = S[f] || FL[f][0]; b.classList.toggle("on", !!S[f]); }
-  const r = find(S.q, S), p = parsedHtml(S.q, r);
+  const r = find(S.q, S, S.any), p = parsedHtml(r);
   $("mini-parsed").innerHTML = p; $("mini-parsed").hidden = !p;
   $("mini-count").textContent = r.list.length;
   $("mini-reset").hidden = !hasFilters();
-  $("sub-list").setAttribute("aria-selected", S.sub === "list");
-  $("sub-map").setAttribute("aria-selected", S.sub === "map");
+  $("sub-list").setAttribute("aria-pressed", S.sub === "list");
+  $("sub-map").setAttribute("aria-pressed", S.sub === "map");
   $("mini-cards").hidden = S.sub !== "list";
   $("mini-map").hidden = S.sub !== "map";
-  $("mini-cards").innerHTML = r.list.length ? r.list.map(card).join("") : emptyHtml;
+  $("mini-cards").innerHTML = r.list.length ? r.list.map(card).join("") : emptyHtml(r);
   if (S.sub === "map") $("mini-map").innerHTML = mapHtml();
 }
 
@@ -744,34 +859,37 @@ function renderPhone(){
 function renderSite(){
   const lock = !S.member, inn = S.auth === "in";
   $("site-login").hidden = inn;
+  $("site-login").inert = S.auth === "confirm";
   $("tg-confirm").hidden = S.auth !== "confirm";
   $("site-lock").hidden = !(inn && lock);
   $("site-app").hidden = !(inn && !lock);
+  $("site-app").inert = S.sOpen != null;
   if (inn && lock) $("site-lock").innerHTML = lockHtml(true);
+  $("site-modal").hidden = !(inn && !lock && S.sOpen != null);
   if (!inn || lock) return;
-  $("nav-list").setAttribute("aria-selected", S.page === "list");
-  $("nav-map").setAttribute("aria-selected", S.page === "map");
+  $("nav-list").setAttribute("aria-pressed", S.page === "list");
+  $("nav-map").setAttribute("aria-pressed", S.page === "map");
   $("site-listpage").hidden = S.page !== "list";
   $("site-mappage").hidden = S.page !== "map";
   if (S.page === "map") $("site-map").innerHTML = mapHtml();
-  const r = find(S.q, S), p = parsedHtml(S.q, r);
+  const r = find(S.q, S, S.any), p = parsedHtml(r);
   $("site-parsed").innerHTML = p; $("site-parsed").hidden = !p;
-  $("site-count").textContent = hasFilters() ? "Знайдено: " + people(r.list.length) : people(r.list.length) + ", нові зверху";
+  $("site-count").textContent = r.active || S.tag || S.obl || S.church || S.int ? "Знайдено: " + people(r.list.length) : people(r.list.length) + ", нові зверху";
   $("site-reset").hidden = !hasFilters();
-  $("site-cards").innerHTML = r.list.length ? r.list.map(card).join("") : emptyHtml;
-  $("site-modal").hidden = S.sOpen == null;
+  $("site-cards").innerHTML = r.list.length ? r.list.map(card).join("") : emptyHtml(r);
   if (S.sOpen != null) $("site-detail").innerHTML = detail(byId(S.sOpen));
 }
 
 /* ---------- presenter rail ---------- */
 function renderTour(){
   const steps = TOUR[S.view], cur = S.step[S.view];
-  $("tour").innerHTML = steps.map((s, i) => `<li class="${i === cur ? "on" : ""}"><button class="step${i === cur ? " cur" : ""}" data-step="${i}"><b>${esc(s.t)}</b><span>${esc(s.c)}</span></button></li>`).join("");
+  $("tour").innerHTML = steps.map((s, i) => `<li class="${i === cur ? "on" : ""}"><button class="step${i === cur ? " cur" : ""}" data-step="${i}" data-n="${i + 1}"${i === cur ? ' aria-current="step"' : ""}><b>${esc(s.t)}</b><span>${esc(s.c)}</span></button></li>`).join("");
   $("tour-cnt").textContent = (cur + 1) + " із " + steps.length;
   $("prev").disabled = cur === 0;
   $("next").disabled = cur === steps.length - 1;
 }
 
+const CAPS = { mini:"Відкривається кнопкою в групі спільноти, без встановлення.", site:"Той самий каталог у браузері. Вхід через Telegram, без пароля." };
 function render(){
   $("work").dataset.view = S.view;
   $("phone").hidden = S.view !== "mini";
@@ -780,9 +898,15 @@ function render(){
   $("tab-site").setAttribute("aria-selected", S.view === "site");
   $("gate-in").setAttribute("aria-pressed", S.member);
   $("gate-out").setAttribute("aria-pressed", !S.member);
+  $("cap").textContent = CAPS[S.view];
   document.querySelectorAll("select[data-f]").forEach(s => { s.value = S[s.dataset.f]; s.classList.toggle("on", !!s.value); });
   ["mini-q", "site-q"].forEach(id => { if (document.activeElement !== $(id)) $(id).value = S.q; });
+  /* a toast belongs to the screen it appeared on */
+  const key = [S.view, S.scr, S.open, S.sOpen, S.page, S.auth, S.member].join("|");
+  if (key !== lastKey){ lastKey = key; document.querySelectorAll(".toast").forEach(t => { t.hidden = true; }); }
   renderTour(); renderPhone(); renderSite();
+  if (S.restoreTop != null){ $("app-body").scrollTop = S.restoreTop; S.restoreTop = null; }
+  if (pendingFocus){ const el = document.querySelector(pendingFocus); pendingFocus = null; if (el) el.focus({ preventScroll:true }); }
 }
 function toast(dev, text){
   const t = dev.querySelector(".toast"); t.textContent = text; t.hidden = false;
@@ -790,61 +914,63 @@ function toast(dev, text){
 }
 
 /* ---------- wiring ---------- */
-for (const f of Object.keys(FL)) $("site-f-" + f).innerHTML = `<option value="">${FL[f][1]}</option>` + OPT[f].map(([v, n]) => `<option value="${esc(v)}">${esc(v)} (${n})</option>`).join("");
+for (const f of Object.keys(FL)) $("site-f-" + f).innerHTML = `<option value="">${FL[f][1]}</option>` + countBy(M.flatMap(FIELD[f])).map(([v]) => `<option value="${esc(v)}">${esc(v)}</option>`).join("");
 $("try").innerHTML = '<span class="lbl">Запити для перевірки</span>' + [Q1, "юрист Одеса", "де відпочити в Карпатах", "сайт для кав'ярні", "логістика Дніпро"].map(q => `<button data-try="${esc(q)}">${esc(q)}</button>`).join("");
 
 document.addEventListener("click", e => {
   const t = e.target.closest("button"); if (!t) return;
   const d = t.dataset, dev = t.closest(".phone,.browser");
-  if (d.view){ S.view = d.view; return render(); }
-  if (d.member != null){ S.member = d.member === "1"; return render(); }
+  /* the second click of a double click would land on whatever the first one put under the pointer */
+  const fast = e.detail > 1 && e.timeStamp - lastClick < 320; lastClick = e.timeStamp;
+  if (fast && !("next" in d || "prev" in d)) return;
+  if (d.view){ if (d.view === S.view) return; closeLayers(); S.view = d.view; return CLEAN ? render() : goStep(S.step[S.view]); }
+  if (d.member != null){ S.member = d.member === "1"; S.sheet = null; return render(); }
   if (d.step != null) return goStep(+d.step);
   if ("next" in d) return goStep(Math.min(S.step[S.view] + 1, TOUR[S.view].length - 1));
   if ("prev" in d) return goStep(Math.max(S.step[S.view] - 1, 0));
   if (d.try){
     clearFilters(); S.q = d.try; S.member = true;
-    if (S.view === "mini") Object.assign(S, { scr:"app", open:null, sub:"list", sheet:null });
-    else Object.assign(S, { auth:"in", page:"list", sOpen:null });
+    if (S.view === "mini"){ Object.assign(S, { scr:"app", open:null, sub:"list", sheet:null }); S.step.mini = 2; }
+    else { Object.assign(S, { auth:"in", page:"list", sOpen:null }); S.step.site = 3; }
     return render();
   }
-  if ("openapp" in d){ S.scr = "app"; return render(); }
-  if ("closeapp" in d){ S.scr = "chat"; S.sheet = null; return render(); }
-  if (d.sheet){ S.sheet = { type:"filter", f:d.sheet }; return render(); }
-  if (d.pick != null){ S[d.f] = d.pick; S.sheet = null; S.sub = "list"; return render(); }
-  if ("scrim" in d){ S.sheet = null; return render(); }
-  if ("callyes" in d){ S.sheet = null; render(); return toast($("phone"), "Демо: телефон набрав би номер із картки"); }
+  if ("openapp" in d){ S.scr = "app"; if (!CLEAN && S.step.mini === 0) S.step.mini = 1; return render(); }
+  if ("closeapp" in d){ clearFilters(); Object.assign(S, { scr:"chat", open:null, sheet:null, sub:"list" }); dropAll(); pendingFocus = "[data-openapp]"; return render(); }
+  if (d.sheet){ S.sheet = { type:"filter", f:d.sheet }; pushLayer(); pendingFocus = "#sheet .opt.sel"; render(); $("sheet").scrollTop = 0; return; }
+  if (d.pick != null){ S[d.f] = d.pick; S.sheet = null; S.sub = "list"; dropLayer(); pendingFocus = "#chip-" + d.f; return render(); }
+  if ("scrim" in d || "close" in d || "backdm" in d || "cancel" in d){ if (closeTop()) dropLayer(); return render(); }
+  if ("callyes" in d){ S.sheet = null; dropLayer(); pendingFocus = '#app-detail [data-link="p"]'; render(); return toast($("phone"), "Демо: телефон набрав би номер із картки"); }
   if ("regbot" in d) return toast(dev, "Демо: відкриється бот реєстрації");
+  if ("anywhere" in d){ S.any = true; return render(); }
   if (d.open != null){
-    if (dev.id === "browser"){ S.sOpen = +d.open; render(); dev.querySelector(".drawer").scrollTop = 0; }
-    else { S.open = +d.open; render(); $("app-body").scrollTop = 0; }
-    return;
+    if (dev.id === "browser"){ if (S.sOpen == null) pushLayer(); S.sOpen = +d.open; pendingFocus = "#site-detail .back"; render(); $("drawer").scrollTop = 0; return; }
+    if (S.open == null){ S.listTop = $("app-body").scrollTop; pushLayer(); }
+    S.open = +d.open; pendingFocus = "#app-detail .back"; render(); $("app-body").scrollTop = 0; return;
   }
-  if ("close" in d){ if (dev.id === "browser") S.sOpen = null; else S.open = null; return render(); }
   if (d.link){
-    if (dev.id === "phone" && d.link === "t"){ S.dm = +d.id; S.scr = "dm"; return render(); }
-    if (dev.id === "phone" && d.link === "p"){ S.sheet = { type:"call", id:+d.id }; return render(); }
+    if (dev.id === "phone" && d.link === "t"){ S.dm = +d.id; S.scr = "dm"; pushLayer(); pendingFocus = "#s-dm .bk"; return render(); }
+    if (dev.id === "phone" && d.link === "p"){ S.sheet = { type:"call", id:+d.id }; pushLayer(); pendingFocus = "#sheet [data-callyes]"; render(); $("sheet").scrollTop = 0; return; }
     return toast(dev, LINKS[d.link][1]);
   }
-  if ("backdm" in d){ S.scr = "app"; return render(); }
   if (d.sub){ S.sub = d.sub; return render(); }
   if (d.obl){ S.obl = d.obl; S.sub = "list"; S.page = "list"; return render(); }
   if ("reset" in d){ clearFilters(); return render(); }
-  if ("login" in d){ S.auth = "confirm"; return render(); }
-  if ("confirm" in d){ S.auth = "in"; return render(); }
-  if ("cancel" in d){ S.auth = "out"; return render(); }
-  if ("logout" in d){ S.auth = "out"; S.sOpen = null; return render(); }
+  if ("login" in d){ S.auth = "confirm"; pushLayer(); pendingFocus = "[data-confirm]"; return render(); }
+  if ("confirm" in d){ S.auth = "in"; dropLayer(); pendingFocus = "#site-q"; return render(); }
+  if ("logout" in d){ clearFilters(); Object.assign(S, { auth:"out", sOpen:null, page:"list" }); dropAll(); pendingFocus = "[data-login]"; return render(); }
   if (d.page){ S.page = d.page; return render(); }
 });
-$("site-modal").addEventListener("click", e => { if (e.target.id === "site-modal"){ S.sOpen = null; render(); } });
+$("site-modal").addEventListener("click", e => { if (e.target.id === "site-modal" && closeTop()){ dropLayer(); render(); } });
 document.addEventListener("change", e => { const f = e.target.dataset && e.target.dataset.f; if (f){ S[f] = e.target.value; render(); } });
-["mini-q", "site-q"].forEach(id => $(id).addEventListener("input", e => { S.q = e.target.value; render(); }));
-/* presenter keys: left and right arrows move through the scenario */
+$("mini-q").addEventListener("input", e => { S.q = e.target.value; S.any = false; S.sub = "list"; render(); });
+$("site-q").addEventListener("input", e => { S.q = e.target.value; S.any = false; S.page = "list"; render(); });
 document.addEventListener("keydown", e => {
-  if (CLEAN || /^(INPUT|SELECT|TEXTAREA)$/.test(e.target.tagName)) return;
+  if (e.key === "Escape"){ if (closeTop()){ dropLayer(); render(); } return; }
+  /* presenter keys (full mode): left and right arrows move through the scenario */
+  if (CLEAN || e.altKey || e.ctrlKey || e.metaKey || e.target.closest("input,select,textarea,[role=tablist]")) return;
   if (e.key === "ArrowRight") $("next").click(); else if (e.key === "ArrowLeft") $("prev").click();
 });
 
 render();
 </script>
-
 </html>
